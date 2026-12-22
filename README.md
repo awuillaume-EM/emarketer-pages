@@ -16,6 +16,10 @@ WordPress only holds a small frame that points here, so **updating a page never 
 
 Whoever does this needs write access to this repository (Settings > Collaborators) and GitHub connected in Claude.
 
+## Automatic publishing
+A scheduled task on awuillaume-EM's Claude account checks the EM30 artifact every hour. If the artifact has changed, it publishes the new version here, so editors only need edit access to the artifact.
+`em30/SOURCE_VERSION` records the artifact version that is live. Don't edit it by hand.
+
 ## Adding a new page
 Put it in its own folder (`new-page/index.html` + `new-page/img/`). Run `tools/prepare_page.py` on it.
 Then embed it on WordPress with a copy of `wordpress/em30-embed.txt`, changing the address in it.
