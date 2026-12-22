@@ -1,0 +1,11 @@
+<!-- EM30 · A Timeline — paste into ONE Elementor "HTML" widget on the page emarketer.com/em30-timeline.
+     Page Settings > Page Layout: "Elementor Canvas". The timeline fills the screen; updates come from GitHub,
+     so this code never needs to change. -->
+<style>
+.em30-frame{position:fixed;top:0;left:0;width:100%;height:100%;border:0;margin:0;display:block;background:#fff;z-index:1}
+body.admin-bar .em30-frame{top:32px;height:calc(100% - 32px)}
+@media (max-width:782px){body.admin-bar .em30-frame{top:46px;height:calc(100% - 46px)}}
+</style>
+<iframe class="em30-frame" src="https://awuillaume-em.github.io/emarketer-pages/em30/"
+  title="EM30 · A Timeline: 30 years of EMARKETER, 1996–2026" loading="eager" allow="fullscreen"></iframe>
+<script>(function(f){if(f)f.addEventListener('load',function(){try{f.focus()}catch(e){}})})(document.querySelector('.em30-frame'));</script>
