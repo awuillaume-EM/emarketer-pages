@@ -104,11 +104,12 @@ h1 i{font-style:italic;letter-spacing:0}
 .intro{position:absolute;top:40px;margin:0}
 .intro .ib{margin:0 0 14px;font:900 clamp(20px,1.8vw,28px)/1.3 var(--sans);color:var(--tg);text-wrap:balance}
 .rp .rk{display:block;margin:0 0 10px;font:700 12px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--red)}
-.rp{position:absolute;top:44px;margin:0;width:min(30ch,24vw);min-width:220px;font:400 15px/1.55 var(--sans);color:var(--tg);z-index:1}
-.intro .is{margin:0;max-width:44ch;font:400 15px/1.55 var(--sans);color:var(--tg)}
+.rp{text-wrap:balance;position:absolute;top:44px;margin:0;width:min(30ch,24vw);min-width:220px;font:400 15px/1.55 var(--sans);color:var(--tg);z-index:1}
+.intro .is{margin:0;max-width:400px;text-wrap:balance;font:400 15px/1.55 var(--sans);color:var(--tg)}
 .gd{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:20px;max-width:44ch;font:400 15px/1.45 var(--sans);color:var(--tg)}
 .gd li{position:relative;padding-left:18px;text-wrap:balance}.gd li::before{content:'';position:absolute;left:0;top:4px;width:8px;height:8px;border-radius:50%;background:var(--red)}
 .gd b{display:block;margin-bottom:2px;font:700 12px/1.35 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--ink)}.gd .g-em b{color:var(--red)}
+@media(max-height:679px){.intro{top:24px}.intro .gd{gap:14px;margin-top:16px}}
 @media(max-height:619px){.intro{top:8px}.intro .ib{margin-bottom:6px}.intro .gd{gap:4px;margin-top:8px}}
 .gd .g-tech::before{background:var(--ink)}.gd .g-world::before{background:none;box-shadow:inset 0 0 0 1.5px var(--ink)}
 .tk{position:absolute;top:calc(var(--ay) - 9px);width:44px;height:44px;padding:0;border:0;background:none;font:400 12px/44px var(--sans);letter-spacing:.04em;color:#767676;text-align:center;z-index:4}
@@ -128,7 +129,7 @@ h1 i{font-style:italic;letter-spacing:0}
 .ev .c{opacity:0;transition:opacity .5s .2s,transform .5s .2s}
 .ev.on::before{transform:none}.ev.on .c{opacity:1;transform:none}
 .ev ul,.vl ul{list-style:none;margin:0;padding:0}
-.ev li,.vl li{position:relative;padding-left:13px}
+.ev li,.vl li{position:relative;padding-left:13px;text-wrap:balance}.cp{text-wrap:balance}
 .ev li::before,.vl li::before{content:'';position:absolute;left:0;top:calc(.66em - 2.5px);width:5px;height:5px;border-radius:50%}
 .em{bottom:calc(100% - var(--ay));padding-bottom:calc(18px + var(--lane)*var(--st))}
 .em::before{top:var(--lt,36px);bottom:0;background:var(--red);transform-origin:bottom}
@@ -153,7 +154,7 @@ h1 i{font-style:italic;letter-spacing:0}
 .cx li::before,.vx li::before{background:#fff}
 .cx li.k-w::before,.vx li.k-w::before{background:none;box-shadow:inset 0 0 0 1px var(--wg)}
 .ar{position:absolute;top:58px;margin-left:calc(var(--ch) * -.385);width:calc(var(--ch) * .77);padding:0;border:0;background:none;text-align:left;z-index:2;opacity:0;transform:translateY(-10px);transition:opacity .5s,transform .5s}
-.track .ar.rep{top:48px;width:calc(var(--ch)*.924);margin-left:calc(var(--ch)*-.462)}.track .ar.rep .th{height:calc(var(--ch)*1.2)}
+.track .ar.rep{top:45px;width:calc(var(--ch)*.97);margin-left:calc(var(--ch)*-.485)}.track .ar.rep .th{height:calc(var(--ch)*1.26)}
 .ar.on{opacity:1;transform:none}
 .ar .th{display:block;height:var(--ch);background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.12),0 6px 16px -6px rgba(0,0,0,.24);transform:none;transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s}
 .ar .th img{width:100%;height:100%;object-fit:cover}
@@ -182,7 +183,9 @@ h1 i{font-style:italic;letter-spacing:0}
 .fi ul,.vfut ul{display:grid;gap:12px}
 .fu li,.vfut li{font:400 17px/1.5 var(--sans);color:#777}
 .fb li{color:#9A9A9A}
-.fu li::before,.vfut li::before{top:8px;background:var(--red)}
+.fu li::before,.vfut li::before{top:68px;background:var(--red)}
+.ic{display:flex;align-items:center;justify-content:center;width:48px;height:48px;margin:0 0 12px -13px;border-radius:50%;background:var(--red)}.ic svg{width:26px;height:26px;fill:none;stroke:#fff;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.vfut ul{gap:26px!important}
 .fu li b,.vfut li b{display:block;font:700 15px/1.4 var(--sans);letter-spacing:.08em;color:var(--red);margin-bottom:5px}
 .fu small,.vfut small{font:400 17px/1.5 var(--sans);color:inherit}
 .kk{position:absolute;bottom:100%;left:0;margin-bottom:6px;font:700 9px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--red)}
@@ -271,7 +274,7 @@ h1 i{font-style:italic;letter-spacing:0}
 .vi .ib{margin:0 0 10px;font:900 clamp(20px,5.2vw,26px)/1.3 var(--sans);color:var(--tg);text-wrap:balance}
 .vi .is{margin:0;font:400 15px/1.55 var(--sans);color:var(--tg)}.vi .gd{margin:22px 0 0}.vi .gd li{padding-left:18px}.vi .gd li::before{top:6px;width:8px;height:8px}.vi .gd+.is{margin-top:22px}
 .vb{scroll-margin-top:16px}
-.va .ar.rep{display:grid;grid-template-columns:calc(var(--ch) * .77) minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr);column-gap:16px;width:100%;--ch:105.6px}
+.va .ar.rep{display:grid;grid-template-columns:calc(var(--ch) * .77) minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr);column-gap:16px;width:100%;--ch:110.9px}
 .va .ar.rep .kk{grid-column:1/-1}
 .va .ar.rep .th{grid-column:1;grid-row:2/span 2}
 .va .ar.rep .cp{grid-column:2;grid-row:2;margin-top:0;width:auto}
@@ -348,7 +351,7 @@ h1 i{font-style:italic;letter-spacing:0}
 <script>
 {
 const EM=[
- {y:1996,l:3,big:1,it:[{t:"eMarketer was founded",s:"by Sam Alfstad, Geoff Ramsey, and Terry Chabrowe"}]},
+ {y:1996,l:3,big:1,it:[{t:"eMarketer was founded",s:"by Sam&nbsp;Alfstad, Geoff&nbsp;Ramsey, and&nbsp;Terry&nbsp;Chabrowe"}]},
  {y:1997,l:1,it:[{t:"First reports"}]},
  {y:1998,l:0,it:[{t:"eMarketer data appears in the WSJ"}]},
  {y:1999,l:2,it:[{t:"eMarketer becomes an independent research company"}]},
@@ -359,7 +362,7 @@ const EM=[
  {y:2008,l:0,it:[{t:"First webinar"}]},
  {y:2013,l:0,it:[{t:"eMarketer UK office opens"}]},
  {y:2015,l:0,it:[{t:"Numbers Hub launch"},{t:"Attention! Summit",s:"first ticketed, sponsored conference"}]},
- {y:2016,l:1.3,it:[{t:"Axel Springer acquires eMarketer"},{t:"Podcast launch"}]},
+ {y:2016,l:1.1,it:[{t:"Axel Springer acquires eMarketer"},{t:"Podcast launch"}]},
  {y:2020,l:0,it:[{t:"eMarketer merges with Business Insider Intelligence to form Insider Intelligence"},{t:"Briefings launch"}]},
  {y:2023,l:0,it:[{t:"Industry KPIs launch"},{t:"AAP launch"}]},
  {y:2024,l:0,it:[{t:"eMarketer rebrands and returns to the EMARKETER name"},{t:"PRO+ launch"}]},
@@ -382,7 +385,7 @@ const CTX=[
  {y:2018,l:1,it:[["GDPR takes effect","w"]]},
  {y:2020,l:3,it:[["COVID-19 pandemic","w"]]},
  {y:2021,l:2,it:[["Global supply chain crisis","w"]]},
- {y:2022,l:0,it:[["ChatGPT launch","t"],["US inflation reaches 40-year high","w"]]},
+ {y:2022,l:0,it:[["ChatGPT launch","t"],["US inflation reaches <span style='white-space:nowrap'>40-year high</span>","w"]]},
  {y:2024,l:1,it:[["AI investment accelerates","t"]]},
  {y:2026,l:2,it:[["Anthropic goes public","t"]]}
 ];
@@ -413,8 +416,8 @@ const ARCH=[
  {x:2025.68,y:2026,k:"a2026",land:1,d:"Jan 2026",t:"Behaviors, benefits, and technology shaping 2026 retail marketing",s:"Shaping 2026 retail marketing",r:1.1,m:"Shoppers asked AI what to buy, trusted creators over ads, and still went to stores to see and touch. Retailers had to connect all three."},
  {x:2005.4,y:2005,ev:"e2005",d:"2005",t:"In the room",m:"In-person gatherings put analysts and clients face-to-face, turning research into conversation.",r:0},
  {x:2008.4,y:2008,ev:"e2008",d:"2008",t:"On screen",m:"Webinars and online events opened our doors to a global audience.",r:0},
- {x:2015.38,y:2015,ev:"e2015",d:"2015",t:"Attention! Summit",m:"Our first ticketed, sponsored conference turned a growing audience into an industry event.",r:0},
- {x:2015.78,y:2016,ev:"e2016",d:"2016",t:"On the mic",m:"Our podcasts carry analyst conversations to listeners wherever they are.",r:0},
+ {x:2015.2,y:2015,ev:"e2015",d:"2015",t:"Attention! Summit",m:"Our first ticketed, sponsored conference turned a growing audience into an industry event.",r:0},
+ {x:2016.05,y:2016,ev:"e2016",d:"2016",t:"On the mic",m:"Our podcasts carry analyst conversations to listeners wherever they are.",r:0},
  {x:2023.1,y:2023,ev:"e2023",d:"2023",t:"Back together",m:"After the pandemic moved our events online, we brought people back into the room, deepening community and trust.",r:0},
  {x:2026.5,hero:1,y:2026,ev:"e2026",d:"2026",t:"EM Summit",m:"EMARKETER Summit expanded from a single event into a growing franchise.",r:0}
 ];
@@ -432,9 +435,10 @@ const FUT={x:2027.6,t:"2027 and Beyond",h:"<span>Thirty Years of Looking Forward
  ["EXPANDED EVENTS","New: The Future of Advertising Summit, plus a bigger presence at industry events"],
  ["ADVISORY SPEAKER COLLECTIVE","Sharing our analysts’ insights on the industry’s biggest stages"],
  ["GROWING SUITE OF AI SOLUTIONS","More visibility insights, plus actionable connections into your workflows"],
- ["RETAIL RANKINGS","US editions of our cross-sector retail rankings"],
+ ["RETAIL RANKINGS","US editions of our <span style='white-space:nowrap'>cross-sector</span> retail rankings"],
  ["400+ TRENDS REPORTS","A bigger lineup of spending forecasts, top insights, industry benchmarks, and more"]]};
-const liF=([t,d])=>`<li><b>${t}</b><small>${d}</small></li>`;
+const ICO=["<rect x='4' y='5.5' width='16' height='14.5' rx='1.5'/><path d='M4 10h16M8.5 3v4M15.5 3v4M12 12.5v5M9.5 15h5'/>", "<rect x='9' y='3' width='6' height='11' rx='3'/><path d='M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3M8.5 21h7'/>", "<path d='M10.5 5.5l1.7 4.8 4.8 1.7-4.8 1.7-1.7 4.8-1.7-4.8L4 12l4.8-1.7zM18 3.5v4M16 5.5h4M18.5 16.5v4M16.5 18.5h4'/>", "<path d='M5.5 8h13l1 12.5h-15zM8.8 10.5V7a3.2 3.2 0 0 1 6.4 0v3.5'/>", "<path d='M4 4v16h16M7.5 15.5l4-4.5 3 2.5L20 7M15.8 7H20v4.2'/>"];
+const liF=([t,d],i)=>`<li><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24">${ICO[i]}</svg></span><b>${t}</b><small>${d}</small></li>`;
 const STRONG=new Set([1996,1997,1998,1999,2000,2001,2004,2005,2007,2008,2010,2012,2016,2017,2018,2020,2021,2022,2023,2024,2025,2026]);
 const MARK='<svg viewBox="50 68 176 107" aria-hidden="true"><use href="#emk"/></svg>';
 const NL='<svg class="nl" viewBox="50 45 770 160" role="img" aria-label="EMARKETER logo"><use href="#emk" style="fill:var(--red)"/><use href="#emw" style="fill:currentColor"/></svg>';
@@ -466,10 +470,10 @@ function renderTrack(){
  track.style.width=S.tw+'px';
  const l=Math.round(S.vw*.05);
  let h=ERA.map((e,i)=>{const x0=X(e.a),x1=Math.min(X(e.b),S.tw);return `<div class="pn${e.ct?' ct':''}" data-i="${i}" style="left:${x0}px;width:${x1-x0}px;background:${e.bg};--dim:${e.dim||1};--cl:${e.cl||'50%'}">${e.s?`<img src="img/${e.s}.jpg" alt="" decoding="async" style="object-position:${e.pos||'50% 50%'}">`:''}</div>`}).join('');
- h+=`<div class="shelf" aria-hidden="true" style="right:${Math.round(S.tw-X(FUT.x)+70)}px"></div><div class="intro" style="left:${l}px;width:${S.pad-l-90}px"><p class="ib">Scroll to see how reports &amp; events marked the time.</p><p class="is">Thirty years, left to right. <span style="white-space:nowrap">Hover an image to learn more.</span></p><ul class="gd"><li class="g-em"><b>EMARKETER</b>Our milestones, above the axis</li><li class="g-tech"><b>Technology</b>Breakthroughs that changed how people connect, search, and shop</li><li class="g-world"><b>Economy &amp; world</b>Market shifts and global events that shaped the times</li></ul></div><p class="rp"><span class="rk">Reports</span>Hover a report for the moment it captured, click to open it, or use <span style="white-space:nowrap">← →</span> to jump between years.</p><div class="axis"></div><div class="prog" style="left:${X(1996)}px"></div>`;
+ h+=`<div class="shelf" aria-hidden="true" style="right:${Math.round(S.tw-X(FUT.x)+70)}px"></div><div class="intro" style="left:${l}px;width:${S.pad-l-90}px"><p class="ib">Scroll to see how reports &amp; events marked the time.</p><p class="is">Thirty years, left to right. Hover an image to learn more. Click to open it, or use <span style="white-space:nowrap">← →</span> to jump between years.</p><ul class="gd"><li class="g-em"><b>EMARKETER</b>Our milestones, above the axis</li><li class="g-tech"><b>Technology</b>Breakthroughs that changed how people connect, search, and shop</li><li class="g-world"><b>Economy &amp; world</b>Market shifts and global events that shaped the times</li></ul></div><p class="rp"><span class="rk">Reports</span>Hover a report for the moment it captured.</p><div class="axis"></div><div class="prog" style="left:${X(1996)}px"></div>`;
  for(let y=1996;y<=2026;y++)h+=`<button class="tk${STRONG.has(y)?' s':''}" style="left:${X(y)-22}px" data-y="${y}" aria-label="Jump to ${y}">${y}</button>`;
  h+=`<button class="tk fz" style="left:${X(FUT.x)-22}px" data-y="2027" aria-label="Jump to 2027 and beyond">2027+</button>`;
- h+=`<div class="fsep" aria-hidden="true"></div><div class="ev fu fa fh" data-x="${X(FUT.x)}" data-y="2027" style="left:${X(FUT.x)}px"><div class="c"><p class="fe">${FUT.t}</p><h3>${FUT.h}</h3></div></div><div class="ev fu fb fdk" data-x="${X(FUT.x)}" data-y="2027" style="left:${X(FUT.x)}px"><div class="c"><p class="fd">${FUT.d}</p></div></div>`+FUT.it.map((it,i)=>`<div class="ev fu fa fi" data-x="${X(FUT.x)}" data-y="2027" style="left:${X(FUT.x)}px;--lane:${[0,.6,1.2,1.8,2.4][i]}"><div class="c"><ul>${liF(it)}</ul></div></div>`).join('');
+ h+=`<div class="fsep" aria-hidden="true"></div><div class="ev fu fa fh" data-x="${X(FUT.x)}" data-y="2027" style="left:${X(FUT.x)}px"><div class="c"><p class="fe">${FUT.t}</p><h3>${FUT.h}</h3></div></div><div class="ev fu fb fdk" data-x="${X(FUT.x)}" data-y="2027" style="left:${X(FUT.x)}px"><div class="c"><p class="fd">${FUT.d}</p></div></div>`+FUT.it.map((it,i)=>`<div class="ev fu fa fi" data-x="${X(FUT.x)}" data-y="2027" style="left:${X(FUT.x)}px;--lane:${[0,.6,1.2,1.8,2.4][i]}"><div class="c"><ul>${liF(it,i)}</ul></div></div>`).join('');
  h+=EM.map(g=>{const x=X(g.yx||g.y);return `<div class="ev em${g.big?' b'+g.big:''}" data-x="${x}" data-y="${g.y}" style="left:${x}px;--lane:${g.l}"><div class="c"><span class="yr">${g.y}</span><ul>${g.it.map(liE).join('')}</ul>${g.logo?NL:''}</div></div>`}).join('');
  h+=CTX.map(g=>{const x=X(g.y);return `<div class="ev cx ln-${g.it[0][1]}" data-x="${x}" data-y="${g.y}" style="left:${x}px;--lane:${g.l};max-width:${Math.round(S.yw-28)}px"><div class="c"><span class="yr">${g.y}</span><ul>${g.it.map(liC).join('')}</ul></div></div>`}).join('');
  h+=ARCH.map((a,i)=>arB(a,i,X(a.x))).join('');
