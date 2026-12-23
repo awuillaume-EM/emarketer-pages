@@ -15,9 +15,10 @@
    COLOUR+TYPE: EM Red #E91019, paper white, rich black #231F20, EM grays. Bodoni Std (years, headlines) + Lab Grotesque (text, legend, axis) + Arial captions, per the IDML styles.
    LAYOUT: header → hero (mark, headline, era strip) → pinned stage (archive / milestones / axis / world) → black finale → footer; vertical list under 900px wide or 520px tall. */
 :root{color-scheme:light;--red:#E91019;--paper:light-dark(#fff,#111111);--ink:light-dark(#000,#fff);--tg:light-dark(#595959,#b5b5b5);--gl:light-dark(#ECECEC,#262626);--gm:#5B5A5A;--rich:#231F20;--wg:#BCBCBC;--wm:light-dark(#f4f4f4,#181818);
---serif:"Bodoni Std","Bodoni Moda","Bodoni 72",Didot,serif;--sans:"Lab Grotesque","Hanken Grotesk",system-ui,sans-serif;--cap:Arial,"Helvetica Neue",Helvetica,sans-serif}
+--serif:"Bodoni Moda","Bodoni Std","Bodoni 72",Didot,serif;--sans:"Lab Grotesque","Hanken Grotesk",system-ui,sans-serif;--cap:Arial,"Helvetica Neue",Helvetica,sans-serif}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
+*{box-sizing:border-box;min-width:0;font-variation-settings:"opsz" 11!important}
+@media(max-width:899px),(max-height:519px){*{font-variation-settings:"opsz" 6!important}}
 body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
 button{font:inherit;color:inherit;cursor:pointer}a{color:inherit}img{display:block}
 :focus-visible{outline:2px solid var(--red);outline-offset:3px}
@@ -53,7 +54,7 @@ button{font:inherit;color:inherit;cursor:pointer}a{color:inherit}img{display:blo
 h1{font:400 clamp(44px,6vw,98px)/.98 var(--serif);letter-spacing:-.03em;margin:0}
 h1 span{display:block}h1 i{font-style:italic;letter-spacing:0}
 @media(min-width:1100px){h1 span{white-space:nowrap}}
-.dek{font:900 clamp(18px,calc(1.4vw + 1px),22px)/1.42 var(--sans);color:var(--tg);max-width:30ch;margin:24px 0 0}
+.dek{font:900 clamp(18px,calc(1.4vw + 1px),22px)/calc(1.42em + 2px) var(--sans);color:var(--tg);max-width:30ch;margin:24px 0 0}
 .h-axis{position:relative;display:flex;justify-content:space-between;align-items:center;height:26px;padding:0 max(2vw,12px);background:#000;color:#fff;font:700 11px/1 var(--sans);letter-spacing:.04em}
 .h-axis i{position:absolute;left:0;right:0;top:0;height:2px;background:var(--red);transform-origin:left;animation:grow 1.8s 1.6s cubic-bezier(.5,0,.2,1) both}
 @keyframes grow{from{transform:scaleX(0)}}
@@ -67,7 +68,7 @@ h1 span{display:block}h1 i{font-style:italic;letter-spacing:0}
 .sl:hover img,.sl:focus-visible img{filter:grayscale(1) brightness(1);transform:scale(1.06)}
 .sl:focus-visible{outline-offset:-3px}
 @media(max-width:899px),(max-height:519px){.hero{height:auto}.h-strip{height:auto}.sl{aspect-ratio:.95}}
-@media(max-width:599px){.h-in{grid-template-columns:minmax(0,1fr)}.mark{max-width:420px}.h-strip{grid-template-columns:repeat(4,minmax(0,1fr))}.sl{aspect-ratio:1.15}}
+@media(max-width:599px){h1{font-size:clamp(32px,10.4vw,56px)}.h-in{grid-template-columns:minmax(0,1fr)}.mark{max-width:420px}.h-strip{grid-template-columns:repeat(4,minmax(0,1fr))}.sl{aspect-ratio:1.15}}
 </style>
 <section class="hero" id="hero">
   <div class="h-in">
@@ -90,7 +91,7 @@ h1 span{display:block}h1 i{font-style:italic;letter-spacing:0}
 .tl{position:relative;height:800vh}
 .stage{color-scheme:light;--paper:#fff;--ink:#000;--tg:#595959;--gl:#ECECEC;--wm:#f4f4f4;color:#000;position:sticky;top:0;height:100svh;overflow:hidden;background:#fff;--ay:57%;--st:70px;--sb:50px;--ch:96px}
 .wm{position:absolute;right:max(4vw,16px);bottom:calc(100% - var(--ay) - .06em);font:400 clamp(130px,30vh,340px)/.8 var(--serif);letter-spacing:-.04em;color:var(--wm);pointer-events:none;user-select:none;transition:opacity .5s}
-.shelf{position:absolute;right:0;top:0;height:calc(var(--ch)*1.05 + 96px);background:linear-gradient(90deg,#fff,#F7F7F7 180px,#F7F7F7 calc(100% - 140px),#fff);z-index:0;pointer-events:none}
+.shelf{position:absolute;right:0;top:0;height:calc(var(--ch)*1.2 + 84px);background:linear-gradient(90deg,#fff,#F7F7F7 180px,#F7F7F7 calc(100% - 140px),#fff);z-index:0;pointer-events:none}
 .sbg{position:absolute;left:0;right:0;top:var(--ay);bottom:0;background:#000}
 .track{position:absolute;top:0;left:0;height:100%;z-index:1;will-change:transform}
 .axis{position:absolute;left:0;right:0;top:var(--ay);height:26px;background:#000;z-index:3}
@@ -141,11 +142,12 @@ h1 span{display:block}h1 i{font-style:italic;letter-spacing:0}
 .cx .c{transform:translateY(-10px)}
 .cx .yr,.vx .yr{color:#fff}.cx.ln-w .yr,.vx .yr.w{color:var(--wg)}
 .cx li,.vx li{font:400 16px/1.32 var(--cap);color:#fff;margin-bottom:2px}
+.em li+li,.ve li+li,.cx li+li,.vx li+li{margin-top:9px}.vfut li+li{margin-top:0}
 .cx li.k-w,.vx li.k-w{color:var(--wg)}
 .cx li::before,.vx li::before{background:#fff}
 .cx li.k-w::before,.vx li.k-w::before{background:none;box-shadow:inset 0 0 0 1px var(--wg)}
 .ar{position:absolute;top:58px;margin-left:calc(var(--ch) * -.385);width:calc(var(--ch) * .77);padding:0;border:0;background:none;text-align:left;z-index:2;opacity:0;transform:translateY(-10px);transition:opacity .5s,transform .5s}
-.track .ar.rep{width:calc(var(--ch)*.8085);margin-left:calc(var(--ch)*-.40425)}.track .ar.rep .th{height:calc(var(--ch)*1.05)}
+.track .ar.rep{top:48px;width:calc(var(--ch)*.924);margin-left:calc(var(--ch)*-.462)}.track .ar.rep .th{height:calc(var(--ch)*1.2)}
 .ar.on{opacity:1;transform:none}
 .ar .th{display:block;height:var(--ch);background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.12),0 6px 16px -6px rgba(0,0,0,.24);transform:none;transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s}
 .ar .th img{width:100%;height:100%;object-fit:cover}
@@ -160,7 +162,7 @@ h1 span{display:block}h1 i{font-style:italic;letter-spacing:0}
 .fa{bottom:calc(100% - var(--ay));padding-bottom:calc(22px + var(--lane,0)*var(--st))}
 .fb{top:calc(var(--ay) + 26px);padding-top:calc(26px + var(--lane,0)*var(--sb))}
 .fa .c{transform:translateY(10px)}.fb .c{transform:translateY(-10px)}
-.fh{width:max-content}.fh h3 span{display:block;white-space:nowrap}.vfut h3 span{display:block}.fdk{width:max-content}.fi{width:clamp(190px,15vw,236px)}.fcl{width:clamp(340px,33vw,540px)}
+.fh{width:max-content}.fh h3 span{display:block;white-space:nowrap}.vfut h3 span{display:block}.fdk{width:max-content}.fi{width:clamp(220px,17.5vw,280px)}.fcl{width:clamp(340px,33vw,540px)}
 .fh .fe{font-size:clamp(12px,1vw,15px);margin-bottom:16px}
 .fe{font:700 12px/1.2 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--red);margin:0 0 12px}
 .vfut h3{font:italic 400 clamp(30px,8.4vw,42px)/1.04 var(--serif);letter-spacing:-.02em;color:#000;margin:0;text-wrap:balance}
@@ -172,11 +174,11 @@ h1 span{display:block}h1 i{font-style:italic;letter-spacing:0}
 .fc{font:italic 400 clamp(22px,min(2.2vw,4vh),34px)/1.35 var(--serif);color:#777;margin:0;text-wrap:balance}
 .fcl .fc{color:#9A9A9A}
 .fi ul,.vfut ul{display:grid;gap:12px}
-.fu li,.vfut li{font:400 15px/1.4 var(--sans);color:#777}
+.fu li,.vfut li{font:400 17px/1.5 var(--sans);color:#777}
 .fb li{color:#9A9A9A}
-.fu li::before,.vfut li::before{top:6px;background:var(--red)}
-.fu li b,.vfut li b{display:block;font:700 13px/1.3 var(--sans);letter-spacing:.08em;color:var(--red);margin-bottom:3px}
-.fu small,.vfut small{font:400 15px/1.4 var(--sans);color:inherit}
+.fu li::before,.vfut li::before{top:8px;background:var(--red)}
+.fu li b,.vfut li b{display:block;font:700 15px/1.4 var(--sans);letter-spacing:.08em;color:var(--red);margin-bottom:5px}
+.fu small,.vfut small{font:400 17px/1.5 var(--sans);color:inherit}
 .kk{position:absolute;bottom:100%;left:0;margin-bottom:6px;font:700 9px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--red)}
 .va .kk{position:static;display:block;margin:0 0 6px}
 .ar.lg2 .th,.ar.evp .th{transform:scale(var(--g,1));transform-origin:50% 100%;transition:transform .12s linear,box-shadow .35s}
@@ -199,8 +201,8 @@ h1 span{display:block}h1 i{font-style:italic;letter-spacing:0}
 .flip.ar.hq:hover .qt,.flip.ar.hq:focus-visible .qt{clip-path:inset(0 -20px 0 0)}
 .ar.rep.hq:hover .th,.ar.rep.hq:focus-visible .th{transform:none}
 .ar:not(.lg2):not(.evp) .ct{display:none}.ar.lg2 .cp>b,.ar.evp .cp>b{display:none}.ct{transition:opacity .2s}.ar.hq:hover .ct,.ar.hq:focus-visible .ct{opacity:0}
-.ar.lg2{top:calc(var(--ch)*1.05 + 112px)}
-.ar.evp{top:calc(var(--ch)*1.05 + 112px);width:calc(var(--ch) * .9);margin-left:calc(var(--ch) * -.45)}.ar.evp .th{height:calc(var(--ch) * .6)}
+.ar.lg2{top:calc(var(--ch)*1.2 + 100px)}
+.ar.evp{top:calc(var(--ch)*1.2 + 100px);width:calc(var(--ch) * .9);margin-left:calc(var(--ch) * -.45)}.ar.evp .th{height:calc(var(--ch) * .6)}
 @media(hover:none){.qt{display:none}}
 @media(hover:hover){.lb .mo{display:none!important}}
 .nl{display:block;height:24px;width:auto;margin:10px 0 2px 13px;color:var(--ink)}
@@ -263,7 +265,7 @@ h1 span{display:block}h1 i{font-style:italic;letter-spacing:0}
 .vi .ib{margin:0 0 10px;font:900 clamp(20px,5.2vw,26px)/1.3 var(--sans);color:var(--tg);text-wrap:balance}
 .vi .is{margin:0;font:400 15px/1.55 var(--sans);color:var(--tg)}.vi .gd{margin:14px 0 0}.vi .gd li{padding-left:18px}.vi .gd li::before{top:6px;width:8px;height:8px}.vi .gd+.is{margin-top:14px}
 .vb{scroll-margin-top:16px}
-.va .ar.rep{display:grid;grid-template-columns:calc(var(--ch) * .77) minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr);column-gap:16px;width:100%;--ch:92.4px}
+.va .ar.rep{display:grid;grid-template-columns:calc(var(--ch) * .77) minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr);column-gap:16px;width:100%;--ch:105.6px}
 .va .ar.rep .kk{grid-column:1/-1}
 .va .ar.rep .th{grid-column:1;grid-row:2/span 2}
 .va .ar.rep .cp{grid-column:2;grid-row:2;margin-top:0;width:auto}
@@ -307,8 +309,8 @@ h1 span{display:block}h1 i{font-style:italic;letter-spacing:0}
       <g mask="url(#mb)"><path fill="#E91019" d="M299.3 54.9C294.8 44.0 288.2 34.1 280.0 25.9C271.9 17.8 262.3 11.3 251.7 6.9C241.2 2.4 229.6 0.0 217.5 0.0C217.5 0.0 217.5 38.2 217.5 38.2C217.5 38.2 217.5 38.2 217.5 38.2C245.6 38.2 268.5 61.1 268.5 89.2C268.5 117.4 245.6 140.2 217.5 140.2C210.4 140.2 203.6 138.8 197.5 136.1C197.5 136.1 183.3 169.9 183.3 169.9C193.8 174.4 205.4 176.8 217.5 176.8C229.3 176.8 240.6 174.5 251.0 170.2C261.9 165.7 271.8 159.1 280.0 150.9C288.0 142.9 294.5 133.3 299.0 122.6C303.4 112.1 305.9 100.5 305.9 88.4C305.9 76.6 303.5 65.2 299.3 54.9Z"/><path class="mk" d="M166.5 89.2C166.5 74.9 172.4 62.0 181.9 52.8C181.9 52.8 155.0 25.9 155.0 25.9C146.9 33.9 140.4 43.5 135.9 54.2C131.5 64.7 129.1 74.6 129.1 86.7C129.1 98.5 131.4 111.5 135.6 121.9C140.1 132.8 146.8 142.7 155.0 150.9C163.0 159.0 172.6 165.5 183.3 169.9C183.3 169.9 197.5 136.1 197.5 136.1C179.2 128.4 166.5 110.3 166.5 89.2Z"/><path class="mg" d="M217.5 38.2C217.5 38.2 217.5 0.0 217.5 0.0C205.6 0.0 194.3 2.3 184.0 6.6C173.1 11.1 163.2 17.7 155.0 25.9C155.0 25.9 181.9 52.8 181.9 52.8C191.0 43.8 203.6 38.2 217.5 38.2Z"/></g>
     </svg>
     <div>
-      <h2>Years of trust, built one forecast at a time.</h2>
-      <p class="t">Whatever comes next, we’ll be here to help you make sense of it. Here’s to the next thirty.</p>
+      <h2>Years of Trust, Built One Forecast at a Time.</h2>
+      <p class="t">Whatever comes next, we’ll be here to help you make sense of it. <span style="color:#fff">Here’s to the next thirty.</span></p>
       <a class="btn" href="https://www.emarketer.com/" target="_blank" rel="noopener">Learn More</a>
     </div>
   </div>
@@ -350,7 +352,7 @@ const EM=[
  {y:2008,l:0,it:[{t:"First webinar"}]},
  {y:2013,l:0,it:[{t:"eMarketer UK office opens"}]},
  {y:2015,l:0,it:[{t:"Numbers Hub launch"},{t:"Attention! Summit",s:"first ticketed, sponsored conference"}]},
- {y:2016,l:1.6,it:[{t:"Axel Springer acquires eMarketer"},{t:"Podcast launch"}]},
+ {y:2016,l:1.3,it:[{t:"Axel Springer acquires eMarketer"},{t:"Podcast launch"}]},
  {y:2020,l:0,it:[{t:"eMarketer merges with Business Insider Intelligence to form Insider Intelligence"},{t:"Briefings launch"}]},
  {y:2023,l:0,it:[{t:"Industry KPIs launch"},{t:"AAP launch"}]},
  {y:2024,l:0,it:[{t:"eMarketer rebrands and returns to the EMARKETER name"},{t:"PRO+ launch"}]},
@@ -457,12 +459,12 @@ function renderTrack(){
  track.style.width=S.tw+'px';
  const l=Math.round(S.vw*.05);
  let h=ERA.map((e,i)=>{const x0=X(e.a),x1=Math.min(X(e.b),S.tw);return `<div class="pn${e.ct?' ct':''}" data-i="${i}" style="left:${x0}px;width:${x1-x0}px;background:${e.bg};--dim:${e.dim||1};--cl:${e.cl||'50%'}">${e.s?`<img src="img/${e.s}.jpg" alt="" decoding="async" style="object-position:${e.pos||'50% 50%'}">`:''}</div>`}).join('');
- h+=`<div class="shelf" aria-hidden="true" style="right:${Math.round(S.tw-X(FUT.x)+70)}px"></div><div class="intro" style="left:${l}px;width:${S.pad-l-90}px"><p class="ib">Scroll to see how reports &amp; events marked the time.</p><p class="is">Thirty years, left to right.</p><ul class="gd"><li class="g-em"><b>EMARKETER</b>Our milestones, above the axis</li><li class="g-tech"><b>Technology</b>Breakthroughs that changed how people connect, search, and shop</li><li class="g-world"><b>Economy &amp; world</b>Market shifts and global events that shaped the times</li></ul></div><p class="rp"><span class="rk">Reports</span>Hover a report for the moment it captured, click to open it, or use <span style="white-space:nowrap">← →</span> to jump between years.</p><div class="axis"></div><div class="prog" style="left:${X(1996)}px"></div>`;
+ h+=`<div class="shelf" aria-hidden="true" style="right:${Math.round(S.tw-X(FUT.x)+70)}px"></div><div class="intro" style="left:${l}px;width:${S.pad-l-90}px"><p class="ib">Scroll to see how reports &amp; events marked the time.</p><p class="is">Thirty years, left to right. <span style="white-space:nowrap">Hover an image to learn more.</span></p><ul class="gd"><li class="g-em"><b>EMARKETER</b>Our milestones, above the axis</li><li class="g-tech"><b>Technology</b>Breakthroughs that changed how people connect, search, and shop</li><li class="g-world"><b>Economy &amp; world</b>Market shifts and global events that shaped the times</li></ul></div><p class="rp"><span class="rk">Reports</span>Hover a report for the moment it captured, click to open it, or use <span style="white-space:nowrap">← →</span> to jump between years.</p><div class="axis"></div><div class="prog" style="left:${X(1996)}px"></div>`;
  for(let y=1996;y<=2026;y++)h+=`<button class="tk${STRONG.has(y)?' s':''}" style="left:${X(y)-22}px" data-y="${y}" aria-label="Jump to ${y}">${y}</button>`;
  h+=`<button class="tk fz" style="left:${X(FUT.x)-22}px" data-y="2027" aria-label="Jump to 2027 and beyond">2027+</button>`;
  h+=`<div class="fsep" aria-hidden="true"></div><div class="ev fu fa fh" data-x="${X(FUT.x)}" data-y="2027" style="left:${X(FUT.x)}px"><div class="c"><p class="fe">${FUT.t}</p><h3>${FUT.h}</h3></div></div><div class="ev fu fb fdk" data-x="${X(FUT.x)}" data-y="2027" style="left:${X(FUT.x)}px"><div class="c"><p class="fd">${FUT.d}</p></div></div>`+FUT.it.map((it,i)=>`<div class="ev fu fa fi" data-x="${X(FUT.x)}" data-y="2027" style="left:${X(FUT.x)}px;--lane:${[0,.6,1.2,1.8,2.4][i]}"><div class="c"><ul>${liF(it)}</ul></div></div>`).join('');
  h+=EM.map(g=>{const x=X(g.yx||g.y);return `<div class="ev em${g.big?' b'+g.big:''}" data-x="${x}" data-y="${g.y}" style="left:${x}px;--lane:${g.l}"><div class="c"><span class="yr">${g.y}</span><ul>${g.it.map(liE).join('')}</ul>${g.logo?NL:''}</div></div>`}).join('');
- h+=CTX.map(g=>{const x=X(g.y);return `<div class="ev cx ln-${g.it[0][1]}" data-x="${x}" data-y="${g.y}" style="left:${x}px;--lane:0;max-width:${Math.round(S.yw-28)}px"><div class="c"><span class="yr">${g.y}</span><ul>${g.it.map(liC).join('')}</ul></div></div>`}).join('');
+ h+=CTX.map(g=>{const x=X(g.y);return `<div class="ev cx ln-${g.it[0][1]}" data-x="${x}" data-y="${g.y}" style="left:${x}px;--lane:${g.l};max-width:${Math.round(S.yw-28)}px"><div class="c"><span class="yr">${g.y}</span><ul>${g.it.map(liC).join('')}</ul></div></div>`}).join('');
  h+=ARCH.map((a,i)=>arB(a,i,X(a.x))).join('');
  track.innerHTML=h;
  ticks=$$('.tk');evs=$$('.track .ev,.track .ar').map(el=>({el,x:+el.dataset.x,q:el.classList.contains('hq'),gr:el.matches('.ar.lg2,.ar.evp'),g:1}));
@@ -509,7 +511,7 @@ function layout(){
  const top=Math.round(vh*.57+Math.max(0,Math.min(50,vh*.43-236))),bot=vh-top-26;
  stage.style.setProperty('--ay',top+'px');
  stage.style.setProperty('--st',Math.max(44,Math.min(92,(vh*.57-160)/3.6))+'px');
- stage.style.setProperty('--sb',Math.max(40,Math.min(80,(bot-150)/3))+'px');
+ stage.style.setProperty('--sb',Math.max(14,Math.min(64,(bot-145)/3))+'px');
  stage.style.setProperty('--ch',Math.round(Math.max(56,Math.min(104,vh*.095,S.yw*.45)))+'px');
  needle.style.left=S.nd+'px';
  renderTrack();applyFilters();cur=0;update();
