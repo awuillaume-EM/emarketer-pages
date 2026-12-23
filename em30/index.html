@@ -73,7 +73,9 @@ h1 i{font-style:italic;letter-spacing:0}
 .sl:hover img,.sl:focus-visible img{filter:grayscale(1) brightness(1);transform:scale(1.06)}
 .sl:focus-visible{outline-offset:-3px}
 @media(max-width:899px),(max-height:519px){.hero{height:auto}.h-strip{height:auto}.sl{aspect-ratio:.95}}
-@media(max-width:599px){h1{font-size:clamp(32px,10.4vw,56px)}.h-in{grid-template-columns:minmax(0,1fr)}.mark{max-width:420px}.h-strip{grid-template-columns:repeat(4,minmax(0,1fr))}.sl{aspect-ratio:1.15}}
+@media(max-width:599px){h1{font-size:clamp(32px,10.4vw,56px)}.h-in{grid-template-columns:minmax(0,1fr)}.mark{max-width:420px}.h-strip{grid-template-columns:repeat(4,minmax(0,1fr))}.sl{aspect-ratio:1.15}
+.h-in{row-gap:0}.h-in>div{display:contents}.h-in .eyebrow{order:-1;margin:0 0 20px;--d:.15s!important}.h-in h1{margin-top:28px}}
+@media(max-width:899px),(max-height:519px){.sl span{display:none}}
 </style>
 <section class="hero" id="hero">
   <div class="h-in">
@@ -122,6 +124,7 @@ h1 i{font-style:italic;letter-spacing:0}
 .pn::before{content:'';position:absolute;inset:0;z-index:1;background:url(data:image/png;base64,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);opacity:.2;mix-blend-mode:overlay;animation:gr .9s steps(6) infinite;pointer-events:none}
 @keyframes gr{to{background-position:96px 54px}}
 .pn::after{content:'';position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(0,0,0,.55),rgba(0,0,0,.1) 46%,rgba(0,0,0,.4));box-shadow:inset 1px 0 0 rgba(255,255,255,.15);pointer-events:none}
+.pn.sh::after{background:linear-gradient(180deg,rgba(0,0,0,.5),rgba(0,0,0,.12) 36%,rgba(0,0,0,.82) 74%,rgba(0,0,0,.92))}
 .emp{position:absolute;height:150%;width:auto;right:-14%;top:-12%;fill:#242424;transition:fill .9s}
 .pn.lit .emp{fill:#303030}
 .ev{position:absolute;width:max-content;max-width:244px;z-index:5;pointer-events:none}
@@ -143,7 +146,7 @@ h1 i{font-style:italic;letter-spacing:0}
 .ev small.i,.vl small.i{font:italic 400 14px/1.35 var(--sans);color:var(--ink)}
 .b1 .yr{font-weight:400;font-size:74px;line-height:1;margin-bottom:6px;letter-spacing:-.02em}
 .b2{max-width:390px}.b2 .yr{font-weight:400;font-size:clamp(72px,11vh,108px);line-height:.95;margin-bottom:10px;letter-spacing:-.02em}.b2 li{font-size:18px;margin-bottom:4px}
-.cx{top:calc(var(--ay) + 26px);padding-top:calc(18px + var(--lane)*var(--sb));text-shadow:0 1px 2px #000,0 0 14px rgba(0,0,0,.75)}
+.cx{top:calc(var(--ay) + 26px);padding-top:calc(18px + var(--lane)*var(--sb));text-shadow:0 1px 2px #000,0 0 8px rgba(0,0,0,.85),0 0 20px rgba(0,0,0,.8)}
 .cx::before{top:0;height:var(--lt,40px);background:rgba(255,255,255,.75);transform-origin:top}
 .cx.ln-w::before{background:repeating-linear-gradient(var(--wg) 0 3px,transparent 3px 7px)}
 .cx .c{transform:translateY(-10px)}
@@ -158,8 +161,8 @@ h1 i{font-style:italic;letter-spacing:0}
 .ar.on{opacity:1;transform:none}
 .ar .th{display:block;height:var(--ch);background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.12),0 6px 16px -6px rgba(0,0,0,.24);transform:none;transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s}
 .ar .th img{width:100%;height:100%;object-fit:cover}
-.ar.lg2{width:calc(var(--ch) * 1.6);margin-left:calc(var(--ch) * -.8)}
-.ar.lg2 .th{height:calc(var(--ch) * .7);display:flex;align-items:center;justify-content:center;padding:calc(var(--ch) * .17) calc(var(--ch) * .24)}
+.ar.lg2{width:calc(var(--ch) * 1.6 * var(--lx,1));margin-left:calc(var(--ch) * -.8 * var(--lx,1))}
+.ar.lg2 .th{height:calc(var(--ch) * .7 * var(--lx,1));display:flex;align-items:center;justify-content:center;padding:calc(var(--ch) * .17 * var(--lx,1)) calc(var(--ch) * var(--lp,.24) * var(--lx,1))}
 .ar.lg2 .th img{width:100%;height:100%;object-fit:contain}
 .ar:hover .th,.ar:focus-visible .th{transform:translateY(-4px) scale(1.08);box-shadow:0 2px 4px rgba(0,0,0,.14),0 14px 30px -8px rgba(0,0,0,.32)}
 .cp{display:block;margin-top:9px;font:400 12px/1.3 var(--sans);color:var(--tg);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;width:calc(var(--ch) * 1.35)}
@@ -193,7 +196,7 @@ h1 i{font-style:italic;letter-spacing:0}
 .ar.lg2 .th,.ar.evp .th{transform:scale(var(--g,1));transform-origin:50% 100%;transition:transform .12s linear,box-shadow .35s}
 .ar.lg2:hover .th,.ar.lg2:focus-visible .th,.ar.evp:hover .th,.ar.evp:focus-visible .th{transform:scale(var(--g,1))}
 .ar.hv .th{transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s}
-.ar.lg2{--thh:calc(var(--ch) * .7)}.ar.evp{--thh:calc(var(--ch) * .6)}
+.ar.lg2{--thh:calc(var(--ch) * .7 * var(--lx,1))}.ar.evp{--thh:calc(var(--ch) * .6)}
 .ar.lg2 .qt,.ar.evp .qt{top:calc((1 - var(--g,1)) * var(--thh));left:calc(100% + 18px + (var(--g,1) - 1) * 50%)}
 .flip.ar.lg2 .qt,.flip.ar.evp .qt{left:auto;right:calc(100% + 18px + (var(--g,1) - 1) * 50%)}
 .ar.big{z-index:7}.ar.evp .cp{width:100%}
@@ -210,10 +213,10 @@ h1 i{font-style:italic;letter-spacing:0}
 .flip.ar.hq:hover .qt,.flip.ar.hq:focus-visible .qt{clip-path:inset(0 -20px 0 0)}
 .ar.rep.hq:hover .th,.ar.rep.hq:focus-visible .th{transform:none}
 .ar:not(.lg2):not(.evp) .ct{display:none}.ar.lg2 .cp>b,.ar.evp .cp>b{display:none}.ct{transition:opacity .2s}.ar.hq:hover .ct,.ar.hq:focus-visible .ct{opacity:0}
-.ar.lg2{top:calc(var(--ch)*1.2 + 100px)}
+.ar.lg2{top:calc(var(--ch)*1.2 + 100px - var(--ch)*.7*(var(--lx,1) - 1))}
 .ar.evp{top:calc(var(--ch)*1.2 + 100px);width:calc(var(--ch) * .9);margin-left:calc(var(--ch) * -.45)}.ar.evp .th{height:calc(var(--ch) * .6)}
 @media(hover:none){.qt{display:none}}
-@media(hover:hover){.lb .mo{display:none!important}}
+@media(hover:hover) and (min-width:900px) and (min-height:520px){.lb .mo{display:none!important}}
 .nl{display:block;height:24px;width:auto;margin:10px 0 2px 13px;color:var(--ink)}
 .needle{position:absolute;top:calc(var(--ay) - 12px);width:0;height:0;margin-left:-8px;border:8px solid transparent;border-top:12px solid var(--red);border-bottom:0;z-index:6;pointer-events:none}
 .legend{position:absolute;bottom:16px;left:max(4vw,16px);display:flex;z-index:6;box-shadow:0 0 0 1px rgba(255,255,255,.3)}
@@ -226,7 +229,9 @@ h1 i{font-style:italic;letter-spacing:0}
 .lg[aria-pressed=false]{text-decoration:line-through}.lg[aria-pressed=false] i{opacity:.25}
 .hint{position:absolute;left:max(4vw,16px);bottom:18px;margin:0;z-index:6;font:500 13px/1.4 var(--sans);color:#fff;text-shadow:0 1px 2px #000;transition:opacity .4s}
 .moved .hint{opacity:0}
-.nav{position:absolute;right:max(4vw,16px);bottom:16px;display:flex;gap:8px;z-index:6}
+.go{position:absolute;right:max(4vw,16px);bottom:16px;display:flex;align-items:center;min-height:40px;padding:0 16px;z-index:6;background:var(--red);box-shadow:0 0 0 1px var(--red);color:#fff;font:700 11px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;text-decoration:none;white-space:nowrap;transition:background .2s}
+.go:hover{background:#000}
+.nav{position:absolute;right:max(4vw,16px);bottom:68px;display:flex;gap:8px;z-index:6}
 .nav button{width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.55);background:rgba(0,0,0,.6);color:#fff;font:400 22px/1 var(--serif);transition:background .2s,border-color .2s}
 .nav button:hover{background:var(--red);border-color:var(--red)}
 @media(max-width:899px),(max-height:519px){.tl{display:none}}
@@ -245,6 +250,7 @@ h1 i{font-style:italic;letter-spacing:0}
     </div>
     
     <div class="nav"><button class="prev" aria-label="Previous year with events">‹</button><button class="next" aria-label="Next year with events">›</button></div>
+    <a class="go" href="https://www.emarketer.com/talk-to-an-expert/" target="_blank" rel="noopener">Discover What’s Next</a>
   </div>
 </section>
 
@@ -266,13 +272,12 @@ h1 i{font-style:italic;letter-spacing:0}
 .vb{margin:0 0 26px -28px;height:150px;overflow:hidden;background:#000}
 .vb img,.vb svg{width:100%;height:100%;object-fit:cover;filter:grayscale(1) brightness(.8)}
 .vb svg{width:150%;height:150%;margin:-10% 0 0 -5%;fill:#2b2b2b;filter:none}
-.vb figcaption{position:absolute;left:12px;bottom:10px;font:700 12px/1 var(--sans);letter-spacing:.04em;color:#fff;text-shadow:0 1px 2px #000}
 .va{display:flex;flex-wrap:wrap;gap:14px;margin-top:12px;padding:12px;background:#F7F7F7}
 .va .ar{position:relative;top:auto;margin:0;opacity:1;transform:none;--ch:88px}
 .vr.off,.no-em .ve,.vx.off{display:none}
 .vi{margin:0 0 32px;max-width:46ch}
 .vi .ib{margin:0 0 10px;font:900 clamp(20px,5.2vw,26px)/1.3 var(--sans);color:var(--tg);text-wrap:balance}
-.vi .is{margin:0;font:400 15px/1.55 var(--sans);color:var(--tg)}.vi .gd{margin:22px 0 0}.vi .gd li{padding-left:18px}.vi .gd li::before{top:6px;width:8px;height:8px}.vi .gd+.is{margin-top:22px}
+.vi .is{margin:0;font:400 15px/1.55 var(--sans);color:var(--tg)}.vi .gd{margin:22px 0 0}.vi .gd li{padding-left:18px}.vi .gd li::before{top:6px;width:8px;height:8px}
 .vb{scroll-margin-top:16px}
 .va .ar.rep{display:grid;grid-template-columns:calc(var(--ch) * .77) minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr);column-gap:16px;width:100%;--ch:110.9px}
 .va .ar.rep .kk{grid-column:1/-1}
@@ -283,6 +288,7 @@ h1 i{font-style:italic;letter-spacing:0}
 .va .qt::before{display:none}
 .va .qd{color:var(--ink);font-size:11.5px;letter-spacing:.06em;margin-bottom:5px}
 .va .qh{color:var(--ink);font-size:14.5px;margin-bottom:4px}
+.va .ar.rep .qt{align-self:center}.va .ar.rep .qx{display:none}.va .ar.rep .qh{margin-bottom:0}
 .va .ar.evp{width:calc(50% - 7px);max-width:260px}
 .va .ar.evp .th{height:auto;aspect-ratio:3/2}
 .va .ar.lg2 .cp{width:auto}
@@ -292,7 +298,7 @@ h1 i{font-style:italic;letter-spacing:0}
 .va .ar.evp.hq .qt{grid-row:1}
 </style>
 <section class="vl" aria-label="Timeline, 1996 to 2026">
-  <div class="vi"><p class="ib">Scroll to see how reports &amp; events marked the time.</p><p class="is">Thirty years, top to bottom.</p><ul class="gd"><li class="g-em"><b>EMARKETER</b>Our milestones, in red</li><li class="g-tech"><b>Technology</b>Breakthroughs that changed how people connect, search, and shop</li><li class="g-world"><b>Economy &amp; world</b>Market shifts and global events that shaped the times</li></ul><p class="is">Tap a report or photo to see it larger.</p></div>
+  <div class="vi"><p class="ib">Scroll to see how reports &amp; events marked the time.</p><p class="is">Thirty years, top to bottom. <span style="white-space:nowrap">Tap a report or photo to see it larger.</span></p><ul class="gd"><li class="g-em"><b>EMARKETER</b>Our milestones, in red</li><li class="g-tech"><b>Technology</b>Breakthroughs that changed how people connect, search, and shop</li><li class="g-world"><b>Economy &amp; world</b>Market shifts and global events that shaped the times</li></ul></div>
   <div class="vlist"></div>
 </section>
 </div>
@@ -341,6 +347,18 @@ h1 i{font-style:italic;letter-spacing:0}
 .lbt{width:min(70vw,360px);height:min(64vh,468px);margin:0 auto;--ch:330px;box-shadow:0 20px 60px rgba(0,0,0,.5)}
 [hidden]{display:none!important}
 .lb-x{position:absolute;top:-10px;right:-10px;width:44px;height:44px;border-radius:50%;border:0;background:var(--red);color:#fff;font:400 26px/1 var(--sans)}
+@media(max-width:899px),(max-height:519px){
+.lb{position:fixed;inset:0;width:100%;max-width:none;height:100%;max-height:none;margin:0;padding:24px max(5vw,16px);overflow:auto}
+.lb[open]{display:flex;flex-direction:column}.lb::before,.lb::after{content:'';margin:auto}
+.lb::backdrop{background:rgba(0,0,0,.92)}
+.lb>*{flex:none}.lb img{max-height:50vh;max-height:50dvh}.lb p{width:100%}.lb p span{text-wrap:balance;display:block}
+.lb-x{position:fixed;top:12px;right:12px}
+}
+@media(max-height:519px){
+.lb[open]{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:1fr 1fr;column-gap:28px}.lb::before,.lb::after{display:none}
+.lb img,.lb .lbt{grid-column:1;grid-row:1/3;align-self:center;margin:0;max-width:46vw;max-height:calc(100vh - 48px)}
+.lb p{grid-column:2;align-self:end;margin:0;text-align:left;max-width:54ch}.lb .mo{grid-row:2;align-self:start;margin:12px 0 0}
+}
 </style>
 <footer class="foot">
   <a class="logo" href="https://www.emarketer.com/" target="_blank" rel="noopener" aria-label="EMARKETER website (opens in a new tab)"><svg viewBox="50 45 770 160" aria-hidden="true"><use href="#emk" style="fill:var(--red)"/><use href="#emw" style="fill:currentColor"/></svg></a>
@@ -391,41 +409,41 @@ const CTX=[
 ];
 const ARCH=[
  {x:1999.95,y:1999,k:"a1999",d:"Nov 1999",t:"eAdvertising Report",r:-1.4,m:"The web was the new ad frontier, and the banner was its billboard. Few people clicked, and advertisers were still working out what an online ad was worth."},
- {x:2001.62,y:2001,k:"a2001",d:"Aug 2001",t:"The eGlobal Report",r:1.1,m:"Most of the world was still offline. The big question was who would come online next—and where."},
- {x:2002.3,y:2002,k:"a2002",d:"Mar 2002",t:"Online Advertising: Statistics, Strategies, Projections & Trends",s:"Online Advertising",r:-.8,m:"The dot-com bust and 9/11 had pushed online advertising to its low point. Advertisers held back, unsure whether the web could build brands or drive sales."},
- {x:2003.45,y:2003,k:"a2003",d:"Jul 2003",t:"Advertising Spending",r:1.3,m:"The web was no longer a separate budget line. Marketers began planning online ads alongside TV, print, and radio as one media mix."},
- {x:2004.12,y:2004,k:"a2004",d:"Jan 2004",t:"Portal Plays: Strategies & Developments of the ‘Big Three’",s:"Portal Plays",r:-1,m:"AOL, MSN, and Yahoo still owned the web’s front door. But search and broadband were changing how people got online."},
- {x:2006.2,y:2006,k:"a2006",d:"Mar 2006",t:"Effective E-Mail: The Seven Golden Rules You Know (But May Forget to Follow)",s:"Effective E-Mail",r:1.2,m:"Spam had made the inbox crowded and suspicious. Email only worked when people had opted in and the message was worth opening."},
- {x:2007.45,y:2007,k:"a2007",d:"Jun 2007",t:"User-Generated Content: Will Web 2.0 Pay Its Way?",s:"User-Generated Content",r:-1.2,m:"YouTube, MySpace, and Facebook turned audiences into publishers. The question was whether all that user-made content could pay its way."},
- {x:2009.9,y:2009,k:"a2009",d:"Dec 2009",t:"Buy Online, Pick Up In-Store",r:-1.1,m:"Shoppers wanted to order online and pick up in the store the same day, skipping the shipping fee. Few retailers offered it yet."},
- {x:2012.2,y:2012,k:"a2012",d:"Mar 2012",t:"Time Spent with Media: Consumer Behavior in the Age of Multitasking",s:"Time Spent with Media",r:1,m:"Smartphones and tablets joined the TV in the living room. People watched, browsed, and texted at once, splitting their attention across screens."},
- {x:2014.25,y:2014,lg:"l2014",d:"2014",t:"eMarketer logo",r:0},
+ {x:2001.45,y:2001,k:"a2001",d:"Aug 2001",t:"The eGlobal Report",r:1.1,m:"Most of the world was still offline. The big question was who would come online next—and where."},
+ {x:2002.24,y:2002,k:"a2002",d:"Mar 2002",t:"Online Advertising: Statistics, Strategies, Projections & Trends",s:"Online Advertising",r:-.8,m:"The dot-com bust and 9/11 had pushed online advertising to its low point. Advertisers held back, unsure whether the web could build brands or drive sales."},
+ {x:2003.52,y:2003,k:"a2003",d:"Jul 2003",t:"Advertising Spending",r:1.3,m:"The web was no longer a separate budget line. Marketers began planning online ads alongside TV, print, and radio as one media mix."},
+ {x:2004.38,y:2004,k:"a2004",d:"Jan 2004",t:"Portal Plays: Strategies & Developments of the ‘Big Three’",s:"Portal Plays",r:-1,m:"AOL, MSN, and Yahoo still owned the web’s front door. But search and broadband were changing how people got online."},
+ {x:2006.35,y:2006,k:"a2006",d:"Mar 2006",t:"Effective E-Mail: The Seven Golden Rules You Know (But May Forget to Follow)",s:"Effective E-Mail",r:1.2,m:"Spam had made the inbox crowded and suspicious. Email only worked when people had opted in and the message was worth opening."},
+ {x:2007.55,y:2007,k:"a2007",d:"Jun 2007",t:"User-Generated Content: Will Web 2.0 Pay Its Way?",s:"User-Generated Content",r:-1.2,m:"YouTube, MySpace, and Facebook turned audiences into publishers. The question was whether all that user-made content could pay its way."},
+ {x:2009.6,y:2009,k:"a2009",d:"Dec 2009",t:"Buy Online, Pick Up In-Store",r:-1.1,m:"Shoppers wanted to order online and pick up in the store the same day, skipping the shipping fee. Few retailers offered it yet."},
+ {x:2012.35,y:2012,k:"a2012",d:"Mar 2012",t:"Time Spent with Media: Consumer Behavior in the Age of Multitasking",s:"Time Spent with Media",r:1,m:"Smartphones and tablets joined the TV in the living room. People watched, browsed, and texted at once, splitting their attention across screens."},
+ {x:2014.05,y:2014,lg:"l2014",d:"2014",t:"eMarketer logo",r:0},
  {x:2015.1,y:2015,k:"a2015",d:"Jun 2015",t:"Event Marketing Roundup",r:1,m:"Events, live and online, were drawing bigger budgets. For B2B firms especially, they produced some of the best leads of any channel."},
  {x:2015.78,y:2015,k:"a2015d",d:"Jun 2015",t:"Digital Display Roundup",r:-1.2,m:"Machines were now buying the banner ads. Most US display spending ran programmatically, chasing the same person across devices."},
  {x:2017.2,y:2017,k:"a2017",d:"Mar 2017",t:"US Ad Spending: The eMarketer Forecast for 2017",s:"US Ad Spending 2017",r:1.1,m:"Digital ad spending had passed TV, and mobile was pulling it further ahead."},
- {x:2018.2,y:2018,k:"a2018i",d:"Mar 2018",t:"Influencer Marketing Roundup",r:-1,m:"Social media stars became an ad channel. With the FTC watching, brands had to disclose paid posts and prove they paid off."},
- {x:2018.85,y:2018,k:"a2018",d:"2018",t:"B2B Ecommerce 2018: Transforming Buying and Selling",s:"B2B Ecommerce 2018",r:1.3,m:"Business buyers wanted to purchase online the way consumers did. B2B ecommerce was on track to outgrow its consumer counterpart."},
+ {x:2018.12,y:2018,k:"a2018i",d:"Mar 2018",t:"Influencer Marketing Roundup",r:-1,m:"Social media stars became an ad channel. With the FTC watching, brands had to disclose paid posts and prove they paid off."},
+ {x:2018.9,y:2018,k:"a2018",d:"2018",t:"B2B Ecommerce 2018: Transforming Buying and Selling",s:"B2B Ecommerce 2018",r:1.3,m:"Business buyers wanted to purchase online the way consumers did. B2B ecommerce was on track to outgrow its consumer counterpart."},
  {x:2019.6,y:2020,lg:"l2020",d:"2020",t:"eMarketer from Insider Intelligence logo",s:"eMarketer from Insider Intelligence",r:0},
  {x:2020.55,y:2020,k:"a2020",d:"Aug 2020",t:"Better Be Nice to the Boomers: They’re the Ones with Money amid the COVID-19 Recession",s:"Better Be Nice to the Boomers",r:1.2,m:"COVID-19 hit younger shoppers’ wallets hardest. Boomers came through with more money—and marketers took notice."},
  {x:2021.6,y:2022,lg:"l2022",d:"2022",t:"Insider Intelligence | eMarketer logo",r:0},
  {x:2022.08,y:2022,k:"a2022",d:"Jul 2022",t:"Publisher Ad Monetization",r:1.2,m:"Third-party cookies were on their way out. After two years of tests, most publishers said they were ready for what came next."},
  {x:2022.75,y:2022,k:"a2022d",d:"Sep 2022",t:"The Digital Shelf for CPG Brands 2022",s:"The Digital Shelf for CPG Brands",r:-1.1,m:"Shoppers browsed online before buying in the aisle. A product’s place on a retailer’s website could decide its sales in the store."},
  {x:2023.45,y:2023,k:"a2023",d:"Nov 2023",t:"Advertising Trends to Watch in 2024: Ad Spending Growth Levels Off, but ID Deprecation, AI, and Measurement Heat Up",s:"Advertising Trends to Watch in 2024",r:1,m:"ChatGPT had arrived, cookies were on their way out, and Netflix was selling ads. Advertising’s rules were being rewritten."},
- {x:2023.72,y:2024,lg:"l2024",d:"2024",t:"New EMARKETER logo",r:0},
+ {x:2023.7,y:2024,lg:"l2024",lx:1.22,d:"2024",t:"New EMARKETER logo",r:0},
  {x:2024.95,y:2025,k:"a2025",d:"Nov 2025",t:"Retail Trends to Watch in 2026: AI’s Impact Is Top of Mind Across the Path to Purchase",s:"Retail Trends to Watch in 2026",r:-1,m:"AI was moving out of the back office and into how people shopped. Retailers faced its impact at every step of the path to purchase."},
  {x:2025.68,y:2026,k:"a2026",land:1,d:"Jan 2026",t:"Behaviors, benefits, and technology shaping 2026 retail marketing",s:"Shaping 2026 retail marketing",r:1.1,m:"Shoppers asked AI what to buy, trusted creators over ads, and still went to stores to see and touch. Retailers had to connect all three."},
  {x:2005.4,y:2005,ev:"e2005",d:"2005",t:"In the room",m:"In-person gatherings put analysts and clients face-to-face, turning research into conversation.",r:0},
  {x:2008.4,y:2008,ev:"e2008",d:"2008",t:"On screen",m:"Webinars and online events opened our doors to a global audience.",r:0},
  {x:2015.2,y:2015,ev:"e2015",d:"2015",t:"Attention! Summit",m:"Our first ticketed, sponsored conference turned a growing audience into an industry event.",r:0},
  {x:2016.05,y:2016,ev:"e2016",d:"2016",t:"On the mic",m:"Our podcasts carry analyst conversations to listeners wherever they are.",r:0},
- {x:2023.1,y:2023,ev:"e2023",d:"2023",t:"Back together",m:"After the pandemic moved our events online, we brought people back into the room, deepening community and trust.",r:0},
+ {x:2022.85,y:2023,ev:"e2023",d:"2023",t:"Back together",m:"After the pandemic moved our events online, we brought people back into the room, deepening community and trust.",r:0},
  {x:2026.5,hero:1,y:2026,ev:"e2026",d:"2026",t:"EM Summit",m:"EMARKETER Summit expanded from a single event into a growing franchise.",r:0}
 ];
 const ERA=[
  {a:1995.3,b:1998.72,s:"s1",bg:"#231F20",pos:"50% 30%",dim:.85,l:"1996–1998",j:1996},
- {a:1998.72,b:2002.8,s:"s2",bg:"#000",ct:1,cl:"58%",dim:1.1,l:"1999–2002",j:1999},
- {a:2002.8,b:2006.9,s:"s3",bg:"#5B5A5A",pos:"50% 0%",dim:1.05,l:"2003–2006",j:2003},
- {a:2006.9,b:2011,s:"s4",bg:"#000",ct:1,cl:"70%",dim:1,l:"2007–2010",j:2007},
+ {a:1998.72,b:2002.7,s:"s2",bg:"#000",ct:1,cl:"58%",dim:1.1,l:"1999–2002",j:1999},
+ {a:2002.7,b:2006.8,s:"s3",bg:"#5B5A5A",pos:"50% 0%",dim:1.05,sh:1,l:"2003–2006",j:2003},
+ {a:2006.8,b:2011,s:"s4",bg:"#000",ct:1,cl:"79%",dim:1,l:"2007–2010",j:2007},
  {a:2011,b:2015.1,s:"s5",bg:"#000",pos:"50% 62%",dim:1.25,l:"2011–2014",j:2011},
  {a:2015.1,b:2019.2,s:"s6",bg:"#231F20",pos:"50% 42%",dim:.72,l:"2015–2018",j:2015},
  {a:2019.2,b:2023.25,s:"s7",bg:"#231F20",pos:"50% 50%",dim:1,l:"2019–2022",j:2019},
@@ -447,17 +465,24 @@ const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const tl=$('.tl'),stage=$('.stage'),track=$('.track'),wm=$('.wm'),needle=$('.needle'),lb=$('.lb');
 const F={em:1,tech:1,world:1},S={};
 let desk=false,off=0,cur=0,raf=0,ticks=[],evs=[],pans=[];
-const X=y=>S.pad+(y-1996)*S.yw;
+/* The timeline is not to scale: years with little in them are drawn narrower. 1 is a full year's width; a year not listed is 1. */
+const YW={2000:1.12,2001:.9,2002:.48,2003:.48,2006:.42,2007:.78,2008:.84,2009:.5,2010:.64,2011:.36,2012:.74,2013:.68,2014:.7,2015:1.1,2016:.8,2017:.75,2018:.84,2019:.5,2021:.86,2022:.95};
+const CUM=[0];for(let y=1996;y<2026;y++)CUM.push(CUM[y-1996]+(YW[y]||1));
+const U=y=>{const i=Math.max(0,Math.min(30,Math.floor(y-1996)));return CUM[i]+(y-1996-i)*(YW[1996+i]||1)};
+const X=y=>Math.round(S.pad+U(y)*S.yw);
+const yearAt=x=>{const u=(x+1-S.pad)/S.yw;let i=0;while(i<30&&CUM[i+1]<=u)i++;return 1996+i};
 const liE=i=>`<li${i.r?' class="r"':''}>${i.t}${i.s?`<small${i.i?' class="i"':''}>${i.s}</small>`:''}</li>`;
 const liC=([t,k])=>`<li class="k-${k}">${t}</li>`;
-const arB=(a,i,x)=>`<button class="ar${!a.lg&&!a.ev?' rep':''}${a.lg?' lg2':''}${a.land?' land':''}${a.ev?' evp':''}${a.m?' hq':''}" data-a="${i}"${x!=null?` data-x="${x}" style="left:${x}px;--rot:${a.r}deg"`:` style="--rot:${a.r}deg"`} ${a.hero?' data-hero':''} aria-label="${a.d}: ${a.t}.${a.m?' '+a.m:''} Open larger"><span class="th">${a.tc?`<span class="tcard"><b>${a.t}</b><i>${a.d}</i></span>`:`<img src="img/${a.ev?a.ev+'.jpg':a.lg?a.lg+'.png':a.k+'t.jpg'}" alt="" loading="lazy">`}</span>${a.ev?'':`<span class="cp"><b>${a.d}</b><span class="ct">${a.s||a.t}</span></span>`}${a.m?`<span class="qt" aria-hidden="true"><span class="qd">${a.d}</span><b class="qh">${a.s||a.t}</b>${a.m}</span>`:''}</button>`;
+/* covers keep their month in the data; the page shows the year */
+const YR=a=>a.d.replace(/^\D+/,'');
+const arB=(a,i,x)=>`<button class="ar${!a.lg&&!a.ev?' rep':''}${a.lg?' lg2':''}${a.land?' land':''}${a.ev?' evp':''}${a.m?' hq':''}" data-a="${i}"${x!=null?` data-x="${x}" style="left:${x}px;--rot:${a.r}deg${a.lx?';--lp:.17;--lx:'+a.lx:''}"`:` style="--rot:${a.r}deg${a.lx?';--lp:.17;--lx:'+a.lx:''}"`} ${a.hero?' data-hero':''} aria-label="${YR(a)}: ${a.t}.${a.m?' '+a.m:''} Open larger"><span class="th">${a.tc?`<span class="tcard"><b>${a.t}</b><i>${YR(a)}</i></span>`:`<img src="img/${a.ev?a.ev+'.jpg':a.lg?a.lg+'.png':a.k+'t.jpg'}" alt="" loading="lazy">`}</span>${a.ev?'':`<span class="cp"><b>${YR(a)}</b><span class="ct">${a.s||a.t}</span></span>`}${a.m?`<span class="qt" aria-hidden="true"><span class="qd">${YR(a)}</span><b class="qh">${a.s||a.t}</b><span class="qx">${a.m}</span></span>`:''}</button>`;
 
 /* hero era strip */
 $('.h-strip').innerHTML=ERA.map((e,i)=>`<button class="sl" data-j="${e.j}" style="--d:${(1.7+i*.07).toFixed(2)}s;--bg:${e.bg}" aria-label="Jump to ${e.l}">${e.s?`<img src="img/${e.s}.jpg" alt="" style="object-position:${e.pos||'50% 50%'}">`:MARK}<span>${e.l}</span></button>`).join('');
 
 /* narrow-screen list */
 {const ys=[...new Set([...EM,...CTX,...ARCH].map(g=>g.y))].sort((a,b)=>a-b);let ei=0,h='';
- for(const y of ys){while(ei<ERA.length&&y>=ERA[ei].j){const e=ERA[ei];h+=`<figure class="vb" data-j="${e.j}">${e.s?`<img src="img/${e.s}.jpg" alt="" loading="lazy" style="object-position:${e.pos||'50% 50%'}">`:MARK}<figcaption>${e.l}</figcaption></figure>`;ei++}
+ for(const y of ys){while(ei<ERA.length&&y>=ERA[ei].j){const e=ERA[ei];h+=`<figure class="vb" data-j="${e.j}">${e.s?`<img src="img/${e.s}.jpg" alt="" loading="lazy" style="object-position:${e.pos||'50% 50%'}">`:MARK}</figure>`;ei++}
   const e=EM.filter(g=>g.y===y).flatMap(g=>g.it),c=CTX.filter(g=>g.y===y).flatMap(g=>g.it),a=ARCH.map((v,i)=>[v,i]).filter(([v])=>v.y===y).sort(([p],[q])=>(p.lg||p.ev?1:0)-(q.lg||q.ev?1:0));
   h+=`<article class="vr${e.length?' has-em':''}">${e.length?`<div class="ve${y===1996||y===2026?' big':''}"><span class="yr">${y}</span><ul>${e.map(liE).join('')}</ul>${EM.some(g=>g.y===y&&g.logo)?NL:''}</div>`:''}${a.length?`<div class="va">${a.map(([v,i])=>arB(v,i)).join('')}</div>`:''}${c.length?`<div class="vx"><span class="yr${c.every(([,k])=>k==='w')?' w':''}">${y}</span><ul>${c.map(liC).join('')}</ul></div>`:''}</article>`}
  h+=`<article class="vr vfut"><div class="ve"><div class="fl"><p class="fe">${FUT.t}</p><h3>${FUT.h}</h3><p class="fd">${FUT.d}</p></div><ul>${FUT.it.map(liF).join('')}</ul></div></article>`;
@@ -469,7 +494,7 @@ $$('.vr,.vb,.evc').forEach(r=>vObs.observe(r));
 function renderTrack(){
  track.style.width=S.tw+'px';
  const l=Math.round(S.vw*.05);
- let h=ERA.map((e,i)=>{const x0=X(e.a),x1=Math.min(X(e.b),S.tw);return `<div class="pn${e.ct?' ct':''}" data-i="${i}" style="left:${x0}px;width:${x1-x0}px;background:${e.bg};--dim:${e.dim||1};--cl:${e.cl||'50%'}">${e.s?`<img src="img/${e.s}.jpg" alt="" decoding="async" style="object-position:${e.pos||'50% 50%'}">`:''}</div>`}).join('');
+ let h=ERA.map((e,i)=>{const x0=X(e.a),x1=Math.min(X(e.b),S.tw);return `<div class="pn${e.ct?' ct':''}${e.sh?' sh':''}" data-i="${i}" style="left:${x0}px;width:${x1-x0}px;background:${e.bg};--dim:${e.dim||1};--cl:min(${e.cl||'50%'},calc(100% - ${Math.round(S.bh*.44+24)}px))">${e.s?`<img src="img/${e.s}.jpg" alt="" decoding="async" style="object-position:${e.pos||'50% 50%'}">`:''}</div>`}).join('');
  h+=`<div class="shelf" aria-hidden="true" style="right:${Math.round(S.tw-X(FUT.x)+70)}px"></div><div class="intro" style="left:${l}px;width:${S.pad-l-90}px"><p class="ib">Scroll to see how reports &amp; events marked the time.</p><p class="is">Thirty years, left to right. Hover an image to learn more. Click to open it, or use <span style="white-space:nowrap">← →</span> to jump between years.</p><ul class="gd"><li class="g-em"><b>EMARKETER</b>Our milestones, above the axis</li><li class="g-tech"><b>Technology</b>Breakthroughs that changed how people connect, search, and shop</li><li class="g-world"><b>Economy &amp; world</b>Market shifts and global events that shaped the times</li></ul></div><p class="rp"><span class="rk">Reports</span>Hover a report for the moment it captured.</p><div class="axis"></div><div class="prog" style="left:${X(1996)}px"></div>`;
  for(let y=1996;y<=2026;y++)h+=`<button class="tk${STRONG.has(y)?' s':''}" style="left:${X(y)-22}px" data-y="${y}" aria-label="Jump to ${y}">${y}</button>`;
  h+=`<button class="tk fz" style="left:${X(FUT.x)-22}px" data-y="2027" aria-label="Jump to 2027 and beyond">2027+</button>`;
@@ -488,26 +513,28 @@ function shelf(){const b=track.querySelector('.shelf'),y=track.querySelector('.b
   const put=(el,x)=>{x=Math.round(x);el.style.left=x+'px';el.dataset.x=x;const v=evs.find(o=>o.el===el);if(v)v.x=x};
   put(fh,fx);put(fd,fx);const hy2=b2.querySelector('.yr');if(hy2){fh.style.paddingBottom='';let t=hy2.offsetTop,n=hy2.offsetParent;while(n&&n!==b2){t+=n.offsetTop;n=n.offsetParent}const want=b2.offsetTop+t,pb=parseFloat(getComputedStyle(fh).paddingBottom)||22;fh.style.paddingBottom=Math.max(22,pb+fh.offsetTop-want)+Math.max(0,Math.min(50,want-24))+'px'}const g=Math.max(48,S.vw*.04),x0=fx+Math.max(fh.offsetWidth,fd.offsetWidth)+g,g2=Math.max(56,S.vw*.05);let nx=x0;fi.forEach(el=>{put(el,nx);let rx=0;r.selectNodeContents(el);const bl=el.getBoundingClientRect().left,w=document.createTreeWalker(el,4);let n;while(n=w.nextNode()){r.selectNodeContents(n);for(const q of r.getClientRects())rx=Math.max(rx,q.right-bl)}nx+=(rx||el.offsetWidth)+g2});
   const sp=track.querySelector('.fsep');if(sp)sp.style.left=Math.round(rt+(fx-rt)/2)+'px';const tk=track.querySelector('.tk.fz');if(tk)tk.style.left=(fx-22)+'px';
-  const tw=Math.round(Math.max(S.pad+30*S.yw+S.vw*.6,+lf.dataset.x+lf.offsetWidth+S.vw*.1));if(tw!==S.tw){S.tw=tw;S.max=tw-S.vw;track.style.width=tw+'px';tl.style.height=(S.max+stage.clientHeight)+'px'}
+  const tw=Math.round(Math.max(X(2026)+S.vw*.6,+lf.dataset.x+lf.offsetWidth+S.vw*.1));if(tw!==S.tw){S.tw=tw;S.max=tw-S.vw;track.style.width=tw+'px';tl.style.height=(S.max+stage.clientHeight)+'px'}
   const lp=pans[pans.length-1];if(lp){lp.x1=S.tw;lp.el.style.width=(S.tw-lp.x0)+'px'}
   b.style.right=Math.round(S.tw-fx+70)+'px'}}
 function measure(){shelf();for(const {el} of evs){if(!el.classList.contains('ev'))continue;const li=el.querySelector('li:not([hidden])');if(!li)continue;const lh=parseFloat(getComputedStyle(li).lineHeight)||20;let t=0,n=li;while(n&&n!==el){t+=n.offsetTop;n=n.offsetParent}el.style.setProperty('--lt',(t+lh/2)+'px')}}
+/* a world or technology entry level with the arrows or the red button waits until it is clear of them */
+function clear(){const fx=['.nav','.go'].map(q=>$(q).getBoundingClientRect()),r=document.createRange();for(const e of evs){e.lim=0;if(!e.el.classList.contains('cx')||e.el.classList.contains('off'))continue;const c=e.el.querySelector('.c');let top=1e9,bot=0,w=0;const l=e.el.getBoundingClientRect().left;for(const q of c.querySelectorAll('.yr,li:not([hidden])')){r.selectNodeContents(q);for(const b of r.getClientRects()){top=Math.min(top,b.top);bot=Math.max(bot,b.bottom);w=Math.max(w,b.right-l)}}for(const n of fx)if(bot>n.top-26&&top<n.bottom+12)e.lim=Math.min(e.lim||S.vw*.86,n.left-18-w)}}
 function applyFilters(){
  document.body.classList.toggle('no-em',!F.em);
  $$('li.k-t').forEach(l=>l.hidden=!F.tech);$$('li.k-w').forEach(l=>l.hidden=!F.world);
  $$('.cx,.vx').forEach(g=>g.classList.toggle('off',!g.querySelector('li:not([hidden])')));
  $$('.vr').forEach(r=>r.classList.toggle('off',!((F.em&&r.querySelector('.ve'))||r.querySelector('.va')||r.querySelector('.vx:not(.off)'))));
  $$('.lg').forEach(b=>b.setAttribute('aria-pressed',F[b.dataset.k]?'true':'false'));
- if(desk)measure();
+ if(desk){measure();clear()}
 }
 function update(){
  raf=0;if(!desk)return;
  off=Math.min(S.max,Math.max(0,-tl.getBoundingClientRect().top));
  track.style.transform=`translate3d(${-off}px,0,0)`;
- const nx=off+S.nd,y=S.fx&&nx>=S.fx-S.yw*.25?2027:Math.max(1996,Math.min(2026,Math.floor((nx-S.pad)/S.yw+1996+1e-6)));
+ const nx=off+S.nd,y=S.fx&&nx>=S.fx-S.yw*.25?2027:yearAt(nx);
  if(y!==cur){cur=y;wm.textContent=y;ticks.forEach(b=>b.classList.toggle('cur',+b.dataset.y===y))}
- track.querySelector('.prog').style.width=Math.max(0,Math.min(30*S.yw,nx-X(1996)))+'px';
- for(const e of evs){e.el.classList.toggle('on',e.x-off<S.vw*.86);if(e.q)e.el.classList.toggle('flip',e.x-off>S.vw-(e.gr?620:420));
+ track.querySelector('.prog').style.width=Math.max(0,Math.min(X(2026)-X(1996),nx-X(1996)))+'px';
+ for(const e of evs){e.el.classList.toggle('on',e.x-off<(e.lim||S.vw*.86));if(e.q)e.el.classList.toggle('flip',e.x-off>S.vw-(e.gr?620:420));
   if(e.gr&&!RM){const t=e.el._hov?1:Math.max(0,1-Math.abs(e.x-nx)/(S.yw*.85)),g=Math.round((1+2*t*t*(3-2*t))*1000)/1000;if(g!==e.g){e.g=g;e.el.style.setProperty('--g',g);e.el.classList.toggle('big',g>1.02);e.el.style.zIndex=g>1.02?7+Math.round(g*10):''}}}
  for(const p of pans){p.el.classList.toggle('lit',nx>=p.x0&&nx<p.x1);
   if(!RM&&p.img&&p.x1-off>-60&&p.x0-off<S.vw+60){const c=(-((p.x0+p.x1)/2-off-S.vw/2)*.06).toFixed(1);p.img.style.transform=p.ct?`translate3d(calc(-50% + ${c}px),0,0) scale(1.05)`:`translate3d(${c}px,0,0) scale(1.05)`}}
@@ -517,9 +544,9 @@ function layout(){
  desk=matchMedia('(min-width:900px) and (min-height:520px)').matches;if(!desk)return;
  const vw=document.documentElement.clientWidth,vh=stage.clientHeight;
  S.vw=vw;S.yw=Math.round(Math.min(260,Math.max(170,vw*.16)));S.nd=Math.round(vw*.4);S.pad=S.nd+40;
- S.tw=Math.round(Math.max(S.pad+30*S.yw+vw*.6,S.pad+(FUT.x-1996)*S.yw+vw*1.1+vw*.08));S.max=S.tw-vw;
+ S.tw=Math.round(Math.max(X(2026)+vw*.6,X(FUT.x)+vw*1.1+vw*.08));S.max=S.tw-vw;
  tl.style.height=(S.max+vh)+'px';
- const top=Math.round(vh*.57+Math.max(0,Math.min(50,vh*.43-236))),bot=vh-top-26;
+ const top=Math.round(vh*.57+Math.max(0,Math.min(50,vh*.43-236))),bot=vh-top-26;S.bh=bot;
  stage.style.setProperty('--ay',top+'px');
  stage.style.setProperty('--st',Math.max(44,Math.min(92,(vh*.57-160)/3.6))+'px');
  stage.style.setProperty('--sb',Math.max(14,Math.min(64,(bot-145)/3))+'px');
@@ -533,7 +560,7 @@ function step(d){
  const ys=[...new Set(evs.filter(e=>e.el.classList.contains('ev')&&!e.el.classList.contains('off')&&!(e.el.classList.contains('em')&&!F.em)).map(e=>+e.el.dataset.y))].sort((a,b)=>a-b);
  const n=d>0?ys.find(v=>v>cur):ys.reverse().find(v=>v<cur);if(n)jump(n);
 }
-function openArch(i){const a=ARCH[i];if(!a)return;const im=lb.querySelector('img'),tc=lb.querySelector('.lbt');tc.hidden=!a.tc;im.hidden=!!a.tc;if(a.tc){tc.innerHTML=`<b>${a.t}</b><i>${a.d}</i>`}else{im.src=a.ev?`img/${a.ev}.jpg`:a.lg?`img/${a.lg}.png`:`img/${a.k}.jpg`}im.alt=a.t;lb.querySelector('.mo').textContent=a.m||'';im.style.padding=a.lg?'64px 84px':'0';lb.querySelector('p b').textContent=a.d;lb.querySelector('p span').textContent=a.t;try{lb.showModal()}catch(e){lb.setAttribute('open','')}}
+function openArch(i){const a=ARCH[i];if(!a)return;const im=lb.querySelector('img'),tc=lb.querySelector('.lbt');tc.hidden=!a.tc;im.hidden=!!a.tc;if(a.tc){tc.innerHTML=`<b>${a.t}</b><i>${YR(a)}</i>`}else{im.src=a.ev?`img/${a.ev}.jpg`:a.lg?`img/${a.lg}.png`:`img/${a.k}.jpg`}im.alt=a.t;lb.querySelector('.mo').textContent=a.m||'';im.style.padding=a.lg?'64px 84px':'0';lb.querySelector('p b').textContent=YR(a);lb.querySelector('p span').textContent=a.t;try{lb.showModal()}catch(e){lb.setAttribute('open','')}}
 
 document.addEventListener('click',e=>{
  const a=e.target.closest('.ar');if(a){openArch(+a.dataset.a);return}
@@ -544,7 +571,7 @@ document.addEventListener('click',e=>{
 lb.addEventListener('click',e=>{if(e.target===lb||e.target.closest('.lb-x'))lb.close()});
 track.addEventListener('mouseover',e=>{const a=e.target.closest('.ar.lg2,.ar.evp');if(a&&!a._hov){a._hov=1;a.classList.add('hv');update()}});
 track.addEventListener('mouseout',e=>{const a=e.target.closest('.ar.lg2,.ar.evp');if(a&&!a.contains(e.relatedTarget)){a._hov=0;update();setTimeout(()=>a.classList.remove('hv'),400)}});
-track.addEventListener('focusin',e=>{const b=e.target.closest('.tk,.ar');if(!b)return;const y=b.classList.contains('tk')?+b.dataset.y:Math.floor((+b.dataset.x-S.pad)/S.yw+1996);if(y!==cur)jump(y)});
+track.addEventListener('focusin',e=>{const b=e.target.closest('.tk,.ar');if(!b)return;const y=b.classList.contains('tk')?+b.dataset.y:yearAt(+b.dataset.x);if(y!==cur)jump(y)});
 $('.prev').addEventListener('click',()=>step(-1));$('.next').addEventListener('click',()=>step(1));
 
 addEventListener('keydown',e=>{
