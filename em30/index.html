@@ -106,7 +106,7 @@ h1 i{font-style:italic;letter-spacing:0}
 .intro{position:absolute;top:40px;margin:0}
 .intro .ib{margin:0 0 14px;font:900 clamp(20px,1.8vw,28px)/1.3 var(--sans);color:var(--tg);text-wrap:balance}
 .rp .rk{display:block;margin:0 0 10px;font:700 12px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--red)}
-.rp{text-wrap:balance;position:absolute;top:44px;margin:0;width:min(30ch,24vw);min-width:220px;font:400 15px/1.55 var(--sans);color:var(--tg);z-index:1}
+.rp{text-wrap:balance;position:absolute;top:44px;margin:0;width:112px;font:400 15px/1.55 var(--sans);color:var(--tg);z-index:1}
 .intro .is{margin:0;max-width:400px;text-wrap:balance;font:400 15px/1.55 var(--sans);color:var(--tg)}
 .gd{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:20px;max-width:44ch;font:400 15px/1.45 var(--sans);color:var(--tg)}
 .gd li{position:relative;padding-left:18px;text-wrap:balance}.gd li::before{content:'';position:absolute;left:0;top:4px;width:8px;height:8px;border-radius:50%;background:var(--red)}
@@ -215,6 +215,11 @@ h1 i{font-style:italic;letter-spacing:0}
 .ar:not(.lg2):not(.evp) .ct{display:none}.ar.lg2 .cp>b,.ar.evp .cp>b{display:none}.ct{transition:opacity .2s}.ar.hq:hover .ct,.ar.hq:focus-visible .ct{opacity:0}
 .ar.lg2{top:calc(var(--ch)*1.2 + 100px - var(--ch)*.7*(var(--lx,1) - 1))}
 .ar.evp{top:calc(var(--ch)*1.2 + 100px);width:calc(var(--ch) * .9);margin-left:calc(var(--ch) * -.45)}.ar.evp .th{height:calc(var(--ch) * .6)}
+.cz{position:relative;overflow:hidden;isolation:isolate}.cz img{position:absolute;inset:0;opacity:0;transition:opacity .3s .5s}.cz img.on{opacity:1;z-index:1;transition:opacity .6s}
+.track .ar.xp .th,.track .ar.xp.hq:hover .th,.track .ar.xp.hq:focus-visible .th{transform:scale(var(--g,1));transform-origin:50% 0;transition:transform .12s linear,box-shadow .35s}
+.track .ar.xp.hv .th{transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s}
+.track .ar.xp .qt{left:calc(100% + 18px + (var(--g,1) - 1) * 50%)}.track .flip.ar.xp .qt{left:auto;right:calc(100% + 18px + (var(--g,1) - 1) * 50%)}
+.track .ar.lg2 .cp{width:max(100%,158px);-webkit-line-clamp:5}@media(max-height:640px){.track .ar.lg2 .cp{display:none}.track .ar.lg2[style*="--lx"]{margin-left:calc(var(--ch) * -1.6 * var(--lx) - 10px)}}
 @media(hover:none){.qt{display:none}}
 @media(hover:hover) and (min-width:900px) and (min-height:520px){.lb .mo{display:none!important}}
 .nl{display:block;height:24px;width:auto;margin:10px 0 2px 13px;color:var(--ink)}
@@ -291,7 +296,8 @@ h1 i{font-style:italic;letter-spacing:0}
 .va .ar.rep .qt{align-self:center}.va .ar.rep .qx{display:none}.va .ar.rep .qh{margin-bottom:0}
 .va .ar.evp{width:calc(50% - 7px);max-width:260px}
 .va .ar.evp .th{height:auto;aspect-ratio:3/2}
-.va .ar.lg2 .cp{width:auto}
+.va .ar.lg2{width:100%;margin:0}.va .ar.lg2 .th{width:calc(var(--ch) * 1.6 * var(--lx,1))}
+.va .ar.lg2 .cp{display:block;width:auto;font-size:14px;line-height:1.5;margin-top:12px}.va .ar.lg2 .cp>b{display:block;margin-bottom:3px}
 .va .ar.evp.hq{display:grid;grid-template-columns:min(46%,280px) minmax(0,1fr);column-gap:16px;width:100%;max-width:none;align-items:start}
 .va .ar.evp.hq .th{grid-column:1;grid-row:1}
 .va .ar.evp.hq .cp{display:none}
@@ -347,24 +353,31 @@ h1 i{font-style:italic;letter-spacing:0}
 .lbt{width:min(70vw,360px);height:min(64vh,468px);margin:0 auto;--ch:330px;box-shadow:0 20px 60px rgba(0,0,0,.5)}
 [hidden]{display:none!important}
 .lb-x{position:absolute;top:-10px;right:-10px;width:44px;height:44px;border-radius:50%;border:0;background:var(--red);color:#fff;font:400 26px/1 var(--sans)}
+.lbz{width:100%}.lbs{margin:0 auto;aspect-ratio:3/2;width:min(92vw,720px,96vh)}.lbs.tall{aspect-ratio:1;width:min(92vw,62vh)}.lb-x{z-index:3}
+.lb .lbs img{width:100%;height:100%;max-width:none;max-height:none;margin:0;background:none;box-shadow:none;object-fit:cover;cursor:pointer}.lb .lbs.tall img{object-fit:contain;transition:opacity .45s}
+.lbn{display:block;margin-top:12px;font:700 15px/1.4 var(--sans);color:#fff;text-align:center}
+.lbd{display:flex;justify-content:center;margin-top:4px}.lbd button{width:24px;height:30px;padding:0;border:0;background:none}
+.lbd button::before{content:'';display:block;width:8px;height:8px;margin:auto;border-radius:50%;background:#8a8a8a;transition:background .3s}.lbd button[aria-current=true]::before{background:var(--red)}
 @media(max-width:899px),(max-height:519px){
 .lb{position:fixed;inset:0;width:100%;max-width:none;height:100%;max-height:none;margin:0;padding:24px max(5vw,16px);overflow:auto}
 .lb[open]{display:flex;flex-direction:column}.lb::before,.lb::after{content:'';margin:auto}
 .lb::backdrop{background:rgba(0,0,0,.92)}
 .lb>*{flex:none}.lb img{max-height:50vh;max-height:50dvh}.lb p{width:100%}.lb p span{text-wrap:balance;display:block}
 .lb-x{position:fixed;top:12px;right:12px}
+.lbs{width:min(100%,75vh);width:min(100%,75dvh)}.lbs.tall{width:min(100%,44vh);width:min(100%,44dvh)}
 }
 @media(max-height:519px){
 .lb[open]{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:1fr 1fr;column-gap:28px}.lb::before,.lb::after{display:none}
 .lb img,.lb .lbt{grid-column:1;grid-row:1/3;align-self:center;margin:0;max-width:46vw;max-height:calc(100vh - 48px)}
 .lb p{grid-column:2;align-self:end;margin:0;text-align:left;max-width:54ch}.lb .mo{grid-row:2;align-self:start;margin:12px 0 0}
+.lb .lbz{grid-column:1;grid-row:1/3;align-self:center}.lbs{width:min(46vw,calc((100vh - 96px) * 1.5))}.lbs.tall{width:min(46vw,calc(100vh - 122px))}
 }
 </style>
 <footer class="foot">
   <a class="logo" href="https://www.emarketer.com/" target="_blank" rel="noopener" aria-label="EMARKETER website (opens in a new tab)"><svg viewBox="50 45 770 160" aria-hidden="true"><use href="#emk" style="fill:var(--red)"/><use href="#emw" style="fill:currentColor"/></svg></a>
   <span>Copyright © 2026 EMARKETER Inc. All Rights Reserved. · <a href="#hero">Back to top</a></span>
 </footer>
-<dialog class="lb" aria-label="Archive item"><button class="lb-x" aria-label="Close">×</button><div class="tcard lbt" hidden></div><img alt=""><p><b></b><span></span></p><p class="mo"></p></dialog>
+<dialog class="lb" aria-label="Archive item"><button class="lb-x" aria-label="Close">×</button><div class="tcard lbt" hidden></div><img alt=""><div class="lbz" hidden></div><p><b></b><span></span></p><p class="mo"></p></dialog>
 
 <script>
 {
@@ -372,7 +385,7 @@ const EM=[
  {y:1996,l:3,big:1,it:[{t:"eMarketer was founded",s:"by Sam&nbsp;Alfstad, Geoff&nbsp;Ramsey, and&nbsp;Terry&nbsp;Chabrowe"}]},
  {y:1997,l:1,it:[{t:"First reports"}]},
  {y:1998,l:0,it:[{t:"eMarketer data appears in the WSJ"}]},
- {y:1999,l:2,it:[{t:"eMarketer becomes an independent research company"}]},
+ {y:1999,l:1.6,it:[{t:"eMarketer becomes an independent research company"}]},
  {y:2000,l:1,it:[{t:"Subscription model introduced"}]},
  {y:2001,l:0,it:[{t:"eStat Research Database launch"}]},
  {y:2004,l:2,it:[{t:"The Ramsey Report launch"}]},
@@ -408,6 +421,7 @@ const CTX=[
  {y:2026,l:2,it:[["Anthropic goes public","t"]]}
 ];
 const ARCH=[
+ {x:1998.65,y:1999,lg:"l2014",d:"1999",t:"eMarketer introduces its signature red sphere logo",r:0},
  {x:1999.95,y:1999,k:"a1999",d:"Nov 1999",t:"eAdvertising Report",r:-1.4,m:"The web was the new ad frontier, and the banner was its billboard. Few people clicked, and advertisers were still working out what an online ad was worth."},
  {x:2001.45,y:2001,k:"a2001",d:"Aug 2001",t:"The eGlobal Report",r:1.1,m:"Most of the world was still offline. The big question was who would come online next—and where."},
  {x:2002.24,y:2002,k:"a2002",d:"Mar 2002",t:"Online Advertising: Statistics, Strategies, Projections & Trends",s:"Online Advertising",r:-.8,m:"The dot-com bust and 9/11 had pushed online advertising to its low point. Advertisers held back, unsure whether the web could build brands or drive sales."},
@@ -417,19 +431,20 @@ const ARCH=[
  {x:2007.55,y:2007,k:"a2007",d:"Jun 2007",t:"User-Generated Content: Will Web 2.0 Pay Its Way?",s:"User-Generated Content",r:-1.2,m:"YouTube, MySpace, and Facebook turned audiences into publishers. The question was whether all that user-made content could pay its way."},
  {x:2009.6,y:2009,k:"a2009",d:"Dec 2009",t:"Buy Online, Pick Up In-Store",r:-1.1,m:"Shoppers wanted to order online and pick up in the store the same day, skipping the shipping fee. Few retailers offered it yet."},
  {x:2012.35,y:2012,k:"a2012",d:"Mar 2012",t:"Time Spent with Media: Consumer Behavior in the Age of Multitasking",s:"Time Spent with Media",r:1,m:"Smartphones and tablets joined the TV in the living room. People watched, browsed, and texted at once, splitting their attention across screens."},
- {x:2014.05,y:2014,lg:"l2014",d:"2014",t:"eMarketer logo",r:0},
  {x:2015.1,y:2015,k:"a2015",d:"Jun 2015",t:"Event Marketing Roundup",r:1,m:"Events, live and online, were drawing bigger budgets. For B2B firms especially, they produced some of the best leads of any channel."},
  {x:2015.78,y:2015,k:"a2015d",d:"Jun 2015",t:"Digital Display Roundup",r:-1.2,m:"Machines were now buying the banner ads. Most US display spending ran programmatically, chasing the same person across devices."},
  {x:2017.2,y:2017,k:"a2017",d:"Mar 2017",t:"US Ad Spending: The eMarketer Forecast for 2017",s:"US Ad Spending 2017",r:1.1,m:"Digital ad spending had passed TV, and mobile was pulling it further ahead."},
  {x:2018.12,y:2018,k:"a2018i",d:"Mar 2018",t:"Influencer Marketing Roundup",r:-1,m:"Social media stars became an ad channel. With the FTC watching, brands had to disclose paid posts and prove they paid off."},
  {x:2018.9,y:2018,k:"a2018",d:"2018",t:"B2B Ecommerce 2018: Transforming Buying and Selling",s:"B2B Ecommerce 2018",r:1.3,m:"Business buyers wanted to purchase online the way consumers did. B2B ecommerce was on track to outgrow its consumer counterpart."},
- {x:2019.6,y:2020,lg:"l2020",d:"2020",t:"eMarketer from Insider Intelligence logo",s:"eMarketer from Insider Intelligence",r:0},
+ {x:2019.6,y:2020,lg:"l2020",d:"2020",t:"eMarketer joins Business Insider Intelligence to form Insider Intelligence",r:0},
  {x:2020.55,y:2020,k:"a2020",d:"Aug 2020",t:"Better Be Nice to the Boomers: They’re the Ones with Money amid the COVID-19 Recession",s:"Better Be Nice to the Boomers",r:1.2,m:"COVID-19 hit younger shoppers’ wallets hardest. Boomers came through with more money—and marketers took notice."},
- {x:2021.6,y:2022,lg:"l2022",d:"2022",t:"Insider Intelligence | eMarketer logo",r:0},
- {x:2022.08,y:2022,k:"a2022",d:"Jul 2022",t:"Publisher Ad Monetization",r:1.2,m:"Third-party cookies were on their way out. After two years of tests, most publishers said they were ready for what came next."},
- {x:2022.75,y:2022,k:"a2022d",d:"Sep 2022",t:"The Digital Shelf for CPG Brands 2022",s:"The Digital Shelf for CPG Brands",r:-1.1,m:"Shoppers browsed online before buying in the aisle. A product’s place on a retailer’s website could decide its sales in the store."},
- {x:2023.45,y:2023,k:"a2023",d:"Nov 2023",t:"Advertising Trends to Watch in 2024: Ad Spending Growth Levels Off, but ID Deprecation, AI, and Measurement Heat Up",s:"Advertising Trends to Watch in 2024",r:1,m:"ChatGPT had arrived, cookies were on their way out, and Netflix was selling ads. Advertising’s rules were being rewritten."},
- {x:2023.7,y:2024,lg:"l2024",lx:1.22,d:"2024",t:"New EMARKETER logo",r:0},
+ {x:2021.6,y:2022,lg:"l2022",d:"2022",t:"Insider Intelligence and eMarketer unite under a shared brand identity",r:0},
+ {x:2021.98,y:2022,k:"a2022",d:"Jul 2022",t:"Publisher Ad Monetization",r:1.2,m:"Third-party cookies were on their way out. After two years of tests, most publishers said they were ready for what came next."},
+ {x:2022.55,y:2022,k:"a2022d",d:"Sep 2022",t:"The Digital Shelf for CPG Brands 2022",s:"The Digital Shelf for CPG Brands",r:-1.1,m:"Shoppers browsed online before buying in the aisle. A product’s place on a retailer’s website could decide its sales in the store."},
+ {x:2023.6,y:2023,k:"xlookbook",d:"2023",t:"Launch of Expanded Products",r:0,m:"2023 marked the beginning of expanded products: Lookbook, Top Charts, Field Guide, Snapshot, Immersive Experience, and Readout.",
+  fr:[["xlookbook","Lookbook"],["xtopcharts","Top Charts"],["xfieldguide","Field Guide"],["xsnapshot","Snapshot"],["ximmersive","Immersive Experience"],["xreadout","Readout"]]},
+ {x:2023.1,y:2023,k:"a2023",d:"Nov 2023",t:"Advertising Trends to Watch in 2024: Ad Spending Growth Levels Off, but ID Deprecation, AI, and Measurement Heat Up",s:"Advertising Trends to Watch in 2024",r:1,m:"ChatGPT had arrived, cookies were on their way out, and Netflix was selling ads. Advertising’s rules were being rewritten."},
+ {x:2024.2,y:2024,lg:"l2024",lx:1.22,d:"2024",t:"The company rebrands as EMARKETER and introduces the EM monogram",r:0},
  {x:2024.95,y:2025,k:"a2025",d:"Nov 2025",t:"Retail Trends to Watch in 2026: AI’s Impact Is Top of Mind Across the Path to Purchase",s:"Retail Trends to Watch in 2026",r:-1,m:"AI was moving out of the back office and into how people shopped. Retailers faced its impact at every step of the path to purchase."},
  {x:2025.68,y:2026,k:"a2026",land:1,d:"Jan 2026",t:"Behaviors, benefits, and technology shaping 2026 retail marketing",s:"Shaping 2026 retail marketing",r:1.1,m:"Shoppers asked AI what to buy, trusted creators over ads, and still went to stores to see and touch. Retailers had to connect all three."},
  {x:2005.4,y:2005,ev:"e2005",d:"2005",t:"In the room",m:"In-person gatherings put analysts and clients face-to-face, turning research into conversation.",r:0},
@@ -437,7 +452,7 @@ const ARCH=[
  {x:2015.2,y:2015,ev:"e2015",d:"2015",t:"Attention! Summit",m:"Our first ticketed, sponsored conference turned a growing audience into an industry event.",r:0},
  {x:2016.05,y:2016,ev:"e2016",d:"2016",t:"On the mic",m:"Our podcasts carry analyst conversations to listeners wherever they are.",r:0},
  {x:2022.85,y:2023,ev:"e2023",d:"2023",t:"Back together",m:"After the pandemic moved our events online, we brought people back into the room, deepening community and trust.",r:0},
- {x:2026.5,hero:1,y:2026,ev:"e2026",d:"2026",t:"EM Summit",m:"EMARKETER Summit expanded from a single event into a growing franchise.",r:0}
+ {x:2026.5,hero:1,y:2026,ev:"e2026",fr:[["e2026a"],["e2026b"],["e2026c"],["e2026d"],["e2026e"],["e2026f"]],d:"2026",t:"EM Summit",m:"EMARKETER Summit expanded from a single event into a growing franchise.",r:0}
 ];
 const ERA=[
  {a:1995.3,b:1998.72,s:"s1",bg:"#231F20",pos:"50% 30%",dim:.85,l:"1996–1998",j:1996},
@@ -466,16 +481,17 @@ const tl=$('.tl'),stage=$('.stage'),track=$('.track'),wm=$('.wm'),needle=$('.nee
 const F={em:1,tech:1,world:1},S={};
 let desk=false,off=0,cur=0,raf=0,ticks=[],evs=[],pans=[];
 /* The timeline is not to scale: years with little in them are drawn narrower. 1 is a full year's width; a year not listed is 1. */
-const YW={2000:1.12,2001:.9,2002:.48,2003:.48,2006:.42,2007:.78,2008:.84,2009:.5,2010:.64,2011:.36,2012:.74,2013:.68,2014:.7,2015:1.1,2016:.8,2017:.75,2018:.84,2019:.5,2021:.86,2022:.95};
+const YW={2000:1.12,2001:.9,2002:.48,2003:.48,2006:.42,2007:.78,2008:.84,2009:.5,2010:.64,2011:.36,2012:.74,2013:.68,2014:.62,2015:1.1,2016:.8,2017:.75,2018:.84,2019:.5,2021:.86,2022:.95,2023:1.25};
 const CUM=[0];for(let y=1996;y<2026;y++)CUM.push(CUM[y-1996]+(YW[y]||1));
 const U=y=>{const i=Math.max(0,Math.min(30,Math.floor(y-1996)));return CUM[i]+(y-1996-i)*(YW[1996+i]||1)};
 const X=y=>Math.round(S.pad+U(y)*S.yw);
 const yearAt=x=>{const u=(x+1-S.pad)/S.yw;let i=0;while(i<30&&CUM[i+1]<=u)i++;return 1996+i};
 const liE=i=>`<li${i.r?' class="r"':''}>${i.t}${i.s?`<small${i.i?' class="i"':''}>${i.s}</small>`:''}</li>`;
 const liC=([t,k])=>`<li class="k-${k}">${t}</li>`;
+/* fr: pictures that take turns, [file name, caption]; img/<name>t.jpg is the small one, img/<name>.jpg the large one */
 /* covers keep their month in the data; the page shows the year */
 const YR=a=>a.d.replace(/^\D+/,'');
-const arB=(a,i,x)=>`<button class="ar${!a.lg&&!a.ev?' rep':''}${a.lg?' lg2':''}${a.land?' land':''}${a.ev?' evp':''}${a.m?' hq':''}" data-a="${i}"${x!=null?` data-x="${x}" style="left:${x}px;--rot:${a.r}deg${a.lx?';--lp:.17;--lx:'+a.lx:''}"`:` style="--rot:${a.r}deg${a.lx?';--lp:.17;--lx:'+a.lx:''}"`} ${a.hero?' data-hero':''} aria-label="${YR(a)}: ${a.t}.${a.m?' '+a.m:''} Open larger"><span class="th">${a.tc?`<span class="tcard"><b>${a.t}</b><i>${YR(a)}</i></span>`:`<img src="img/${a.ev?a.ev+'.jpg':a.lg?a.lg+'.png':a.k+'t.jpg'}" alt="" loading="lazy">`}</span>${a.ev?'':`<span class="cp"><b>${YR(a)}</b><span class="ct">${a.s||a.t}</span></span>`}${a.m?`<span class="qt" aria-hidden="true"><span class="qd">${YR(a)}</span><b class="qh">${a.s||a.t}</b><span class="qx">${a.m}</span></span>`:''}</button>`;
+const arB=(a,i,x)=>`<button class="ar${!a.lg&&!a.ev?' rep':''}${a.lg?' lg2':''}${a.land?' land':''}${a.ev?' evp':''}${a.fr&&!a.ev?' xp':''}${a.m?' hq':''}" data-a="${i}"${x!=null?` data-x="${x}" style="left:${x}px;--rot:${a.r}deg${a.lx?';--lp:.17;--lx:'+a.lx:''}"`:` style="--rot:${a.r}deg${a.lx?';--lp:.17;--lx:'+a.lx:''}"`} ${a.hero?' data-hero':''} aria-label="${YR(a)}: ${a.t}.${a.m?' '+a.m:''} Open larger"><span class="th${a.fr?' cz':''}">${a.tc?`<span class="tcard"><b>${a.t}</b><i>${YR(a)}</i></span>`:a.fr?a.fr.map((f,j)=>`<img src="img/${f[0]}t.jpg" alt="" loading="lazy"${j?'':' class="on"'}>`).join(''):`<img src="img/${a.ev?a.ev+'.jpg':a.lg?a.lg+'.png':a.k+'t.jpg'}" alt="" loading="lazy">`}</span>${a.ev?'':`<span class="cp"><b>${YR(a)}</b><span class="ct">${a.s||a.t}</span></span>`}${a.m?`<span class="qt" aria-hidden="true"><span class="qd">${YR(a)}</span><b class="qh">${a.s||a.t}</b><span class="qx">${a.m}</span></span>`:''}</button>`;
 
 /* hero era strip */
 $('.h-strip').innerHTML=ERA.map((e,i)=>`<button class="sl" data-j="${e.j}" style="--d:${(1.7+i*.07).toFixed(2)}s;--bg:${e.bg}" aria-label="Jump to ${e.l}">${e.s?`<img src="img/${e.s}.jpg" alt="" style="object-position:${e.pos||'50% 50%'}">`:MARK}<span>${e.l}</span></button>`).join('');
@@ -503,7 +519,7 @@ function renderTrack(){
  h+=CTX.map(g=>{const x=X(g.y);return `<div class="ev cx ln-${g.it[0][1]}" data-x="${x}" data-y="${g.y}" style="left:${x}px;--lane:${g.l};max-width:${Math.round(S.yw-28)}px"><div class="c"><span class="yr">${g.y}</span><ul>${g.it.map(liC).join('')}</ul></div></div>`}).join('');
  h+=ARCH.map((a,i)=>arB(a,i,X(a.x))).join('');
  track.innerHTML=h;
- ticks=$$('.tk');evs=$$('.track .ev,.track .ar').map(el=>({el,x:+el.dataset.x,q:el.classList.contains('hq'),gr:el.matches('.ar.lg2,.ar.evp'),g:1}));
+ ticks=$$('.tk');evs=$$('.track .ev,.track .ar').map(el=>({el,x:+el.dataset.x,q:el.classList.contains('hq'),gr:el.matches('.ar.lg2,.ar.evp,.ar.xp'),gm:el.matches('.ar.xp')?1.2:el.style.getPropertyValue('--lx')?1.7:2,g:1}));
  pans=$$('.pn').map(el=>{const e=ERA[+el.dataset.i];return {el,img:el.querySelector('img'),ct:!!e.ct,x0:X(e.a),x1:Math.min(X(e.b),S.tw)}});
 }
 function shelf(){const b=track.querySelector('.shelf'),y=track.querySelector('.b1 .yr'),tl0=track.getBoundingClientRect().left;if(!b||!y)return;const r=document.createRange();r.selectNodeContents(y);b.style.left=Math.round(r.getBoundingClientRect().right-tl0+8)+'px';const rp=track.querySelector('.rp');if(rp)rp.style.left=Math.round(r.getBoundingClientRect().right-tl0+8+Math.max(110,S.vw*.085))+'px';
@@ -535,7 +551,7 @@ function update(){
  if(y!==cur){cur=y;wm.textContent=y;ticks.forEach(b=>b.classList.toggle('cur',+b.dataset.y===y))}
  track.querySelector('.prog').style.width=Math.max(0,Math.min(X(2026)-X(1996),nx-X(1996)))+'px';
  for(const e of evs){e.el.classList.toggle('on',e.x-off<(e.lim||S.vw*.86));if(e.q)e.el.classList.toggle('flip',e.x-off>S.vw-(e.gr?620:420));
-  if(e.gr&&!RM){const t=e.el._hov?1:Math.max(0,1-Math.abs(e.x-nx)/(S.yw*.85)),g=Math.round((1+2*t*t*(3-2*t))*1000)/1000;if(g!==e.g){e.g=g;e.el.style.setProperty('--g',g);e.el.classList.toggle('big',g>1.02);e.el.style.zIndex=g>1.02?7+Math.round(g*10):''}}}
+  if(e.gr&&!RM){const t=e.el._hov?1:Math.max(0,1-Math.abs(e.x-nx)/(S.yw*.85)),g=Math.round((1+e.gm*t*t*(3-2*t))*1000)/1000;if(g!==e.g){e.g=g;e.el.style.setProperty('--g',g);e.el.classList.toggle('big',g>1.02);e.el.style.zIndex=g>1.02?7+Math.round(g*10):''}}}
  for(const p of pans){p.el.classList.toggle('lit',nx>=p.x0&&nx<p.x1);
   if(!RM&&p.img&&p.x1-off>-60&&p.x0-off<S.vw+60){const c=(-((p.x0+p.x1)/2-off-S.vw/2)*.06).toFixed(1);p.img.style.transform=p.ct?`translate3d(calc(-50% + ${c}px),0,0) scale(1.05)`:`translate3d(${c}px,0,0) scale(1.05)`}}
  stage.classList.toggle('moved',off>30);stage.classList.toggle('end',off>S.max-S.yw*.7);
@@ -560,7 +576,14 @@ function step(d){
  const ys=[...new Set(evs.filter(e=>e.el.classList.contains('ev')&&!e.el.classList.contains('off')&&!(e.el.classList.contains('em')&&!F.em)).map(e=>+e.el.dataset.y))].sort((a,b)=>a-b);
  const n=d>0?ys.find(v=>v>cur):ys.reverse().find(v=>v<cur);if(n)jump(n);
 }
-function openArch(i){const a=ARCH[i];if(!a)return;const im=lb.querySelector('img'),tc=lb.querySelector('.lbt');tc.hidden=!a.tc;im.hidden=!!a.tc;if(a.tc){tc.innerHTML=`<b>${a.t}</b><i>${YR(a)}</i>`}else{im.src=a.ev?`img/${a.ev}.jpg`:a.lg?`img/${a.lg}.png`:`img/${a.k}.jpg`}im.alt=a.t;lb.querySelector('.mo').textContent=a.m||'';im.style.padding=a.lg?'64px 84px':'0';lb.querySelector('p b').textContent=YR(a);lb.querySelector('p span').textContent=a.t;try{lb.showModal()}catch(e){lb.setAttribute('open','')}}
+/* carousels: show one picture, move on every 2.2 s; reduced motion keeps the first one until a dot is pressed */
+function show(c,i){c._i=i;[...c.children].forEach((m,j)=>m.classList.toggle('on',j===i));const z=c.closest('.lbz');if(!z)return;const n=z.querySelector('.lbn');if(n)n.textContent=c.children[i].alt;z.querySelectorAll('.lbd button').forEach((b,j)=>b.setAttribute('aria-current',j===i))}
+function turn(){if(document.hidden)return;for(const c of $$('.cz')){if(c._hold)continue;const p=c.children,n=((c._i||0)+1)%p.length;if(p[n].complete&&p[n].naturalWidth)show(c,n)}}
+let zt;const run=()=>{clearInterval(zt);if(!RM)zt=setInterval(turn,2200)};run();
+function carousel(a,i){const z=lb.querySelector('.lbz');z.hidden=!a.fr;z.innerHTML='';if(!a.fr)return;const n=a.fr.length,on=$$(`.ar[data-a="${i}"] .cz`).find(c=>c.offsetParent);
+ z.innerHTML=`<div class="lbs cz${a.ev?'':' tall'}">${a.fr.map(([f,c],j)=>`<img src="img/${f}.jpg" alt="${c||a.t+', photo '+(j+1)+' of '+n}">`).join('')}</div>${a.fr[0][1]?'<span class="lbn"></span>':''}<div class="lbd">${a.fr.map(([,c],j)=>`<button data-j="${j}" aria-label="Show ${c||'photo'} (${j+1} of ${n})"></button>`).join('')}</div>`;
+ show(z.firstChild,on&&on._i||0);run()}
+function openArch(i){const a=ARCH[i];if(!a)return;const im=lb.querySelector('img'),tc=lb.querySelector('.lbt');tc.hidden=!a.tc;im.hidden=!!(a.tc||a.fr);carousel(a,i);if(a.fr){}else if(a.tc){tc.innerHTML=`<b>${a.t}</b><i>${YR(a)}</i>`}else{im.src=a.ev?`img/${a.ev}.jpg`:a.lg?`img/${a.lg}.png`:`img/${a.k}.jpg`}im.alt=a.t;lb.querySelector('.mo').textContent=a.m||'';im.style.padding=a.lg?'64px 84px':'0';lb.querySelector('p b').textContent=YR(a);lb.querySelector('p span').textContent=a.t;try{lb.showModal()}catch(e){lb.setAttribute('open','')}}
 
 document.addEventListener('click',e=>{
  const a=e.target.closest('.ar');if(a){openArch(+a.dataset.a);return}
@@ -568,9 +591,11 @@ document.addEventListener('click',e=>{
  const s=e.target.closest('.sl');if(s){jump(+s.dataset.j);return}
  const g=e.target.closest('.lg');if(g){const k=g.dataset.k;F[k]=F[k]?0:1;applyFilters()}
 });
-lb.addEventListener('click',e=>{if(e.target===lb||e.target.closest('.lb-x'))lb.close()});
-track.addEventListener('mouseover',e=>{const a=e.target.closest('.ar.lg2,.ar.evp');if(a&&!a._hov){a._hov=1;a.classList.add('hv');update()}});
-track.addEventListener('mouseout',e=>{const a=e.target.closest('.ar.lg2,.ar.evp');if(a&&!a.contains(e.relatedTarget)){a._hov=0;update();setTimeout(()=>a.classList.remove('hv'),400)}});
+lb.addEventListener('click',e=>{if(e.target===lb||e.target.closest('.lb-x')){lb.close();return}
+ const c=lb.querySelector('.lbs'),b=e.target.closest('.lbd button');if(c&&(b||e.target.closest('.lbs'))){c._hold=1;show(c,b?+b.dataset.j:((c._i||0)+1)%c.children.length)}});
+lb.addEventListener('close',()=>{if(!lb.open)lb.querySelector('.lbz').innerHTML=''});
+track.addEventListener('mouseover',e=>{const a=e.target.closest('.ar.lg2,.ar.evp,.ar.xp');if(a&&!a._hov){a._hov=1;a.classList.add('hv');update()}});
+track.addEventListener('mouseout',e=>{const a=e.target.closest('.ar.lg2,.ar.evp,.ar.xp');if(a&&!a.contains(e.relatedTarget)){a._hov=0;update();setTimeout(()=>a.classList.remove('hv'),400)}});
 track.addEventListener('focusin',e=>{const b=e.target.closest('.tk,.ar');if(!b)return;const y=b.classList.contains('tk')?+b.dataset.y:yearAt(+b.dataset.x);if(y!==cur)jump(y)});
 $('.prev').addEventListener('click',()=>step(-1));$('.next').addEventListener('click',()=>step(1));
 
