@@ -169,7 +169,7 @@ h1 i{font-style:italic;letter-spacing:0}
 .fa{bottom:calc(100% - var(--ay));padding-bottom:calc(22px + var(--lane,0)*var(--st))}
 .fb{top:calc(var(--ay) + 26px);padding-top:calc(26px + var(--lane,0)*var(--sb))}
 .fa .c{transform:translateY(10px)}.fb .c{transform:translateY(-10px)}
-.fh{width:max-content}.fh h3 span{display:block;white-space:nowrap}.vfut h3 span{display:block}.fdk{width:max-content}.fi{width:clamp(220px,17.5vw,280px)}.fcl{width:clamp(340px,33vw,540px)}
+.fh{width:max-content}.fh h3 span{display:block;white-space:nowrap}.vfut h3 span{display:block}.fdk{width:max-content}.fi{width:clamp(250px,19.5vw,312px)}.fu.fi li,.fu.fi small{font-size:19px}.fu.fi b{font-size:17px;margin-bottom:6px}.fi .ic{width:58px;height:58px;margin-bottom:14px}.fi .ic svg{width:32px;height:32px}.fcl{width:clamp(340px,33vw,540px)}
 .fh .fe{font-size:clamp(12px,1vw,15px);margin-bottom:16px}
 .fe{font:700 12px/1.2 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--red);margin:0 0 12px}
 .vfut h3{font:italic 400 clamp(30px,8.4vw,42px)/1.04 var(--serif);letter-spacing:-.02em;color:#000;margin:0;text-wrap:balance}
@@ -183,8 +183,8 @@ h1 i{font-style:italic;letter-spacing:0}
 .fi ul,.vfut ul{display:grid;gap:12px}
 .fu li,.vfut li{font:400 17px/1.5 var(--sans);color:#777}
 .fb li{color:#9A9A9A}
-.fu li::before,.vfut li::before{top:68px;background:var(--red)}
-.ic{display:flex;align-items:center;justify-content:center;width:48px;height:48px;margin:0 0 12px -13px;border-radius:50%;background:var(--red)}.ic svg{width:26px;height:26px;fill:none;stroke:#fff;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.fu li,.vfut li{padding-left:0}.fu li::before,.vfut li::before{display:none}
+.ic{display:flex;align-items:center;justify-content:center;width:48px;height:48px;margin:0 0 12px;border-radius:50%;background:var(--red)}.ic svg{width:26px;height:26px;fill:none;stroke:#fff;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .vfut ul{gap:26px!important}
 .fu li b,.vfut li b{display:block;font:700 15px/1.4 var(--sans);letter-spacing:.08em;color:var(--red);margin-bottom:5px}
 .fu small,.vfut small{font:400 17px/1.5 var(--sans);color:inherit}
@@ -303,7 +303,7 @@ h1 i{font-style:italic;letter-spacing:0}
 .bgm{position:absolute;right:-12vw;top:50%;height:130%;width:auto;transform:translateY(-50%);fill:#0f0f0f}
 .fin-in{position:relative;display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1fr);gap:28px clamp(16px,2vw,32px);align-items:center;max-width:1240px;margin:0 auto}
 .fin h2{font:400 clamp(40px,5vw,72px)/1.02 var(--serif);letter-spacing:-.025em;margin:0;text-wrap:balance}.fin h2 i{letter-spacing:0}.fin .btn{margin-left:20px}
-@media(min-width:900px){.fin-in{align-items:start}.fin .mark{margin-top:calc(clamp(40px,5vw,72px)*.122)}}
+@media(min-width:900px){.fin p.t{max-width:none}.fin .ln{display:block;white-space:nowrap}.fin-in{align-items:start}.fin .mark{margin-top:calc(clamp(40px,5vw,72px)*.122)}}
 .fin p.t{font:900 clamp(17px,1.4vw,21px)/1.42 var(--sans);color:#9A9A9A;margin:18px 0 32px 20px;max-width:34ch;text-wrap:balance}
 .fin:not(.in) .mark *{animation-play-state:paused}
 .btn{text-decoration:none;display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border:1px solid var(--red);background:var(--red);color:#fff;font:700 15px/1 var(--sans);transition:background .2s}
@@ -320,7 +320,7 @@ h1 i{font-style:italic;letter-spacing:0}
     </svg>
     <div>
       <h2>Years <i>of</i> Trust, Built One Forecast at a Time.</h2>
-      <p class="t">Whatever comes next, we’ll be here to help you make sense of it. <span style="color:#fff">Here’s to the next thirty.</span></p>
+      <p class="t"><span class="ln">Whatever comes next, we’ll be here</span> <span class="ln">to help you make sense of it.</span> <span class="ln" style="color:#fff">Here’s to the next thirty.</span></p>
       <a class="btn" href="https://www.emarketer.com/" target="_blank" rel="noopener">Learn More</a>
     </div>
   </div>
@@ -473,7 +473,7 @@ function renderTrack(){
  h+=`<div class="shelf" aria-hidden="true" style="right:${Math.round(S.tw-X(FUT.x)+70)}px"></div><div class="intro" style="left:${l}px;width:${S.pad-l-90}px"><p class="ib">Scroll to see how reports &amp; events marked the time.</p><p class="is">Thirty years, left to right. Hover an image to learn more. Click to open it, or use <span style="white-space:nowrap">← →</span> to jump between years.</p><ul class="gd"><li class="g-em"><b>EMARKETER</b>Our milestones, above the axis</li><li class="g-tech"><b>Technology</b>Breakthroughs that changed how people connect, search, and shop</li><li class="g-world"><b>Economy &amp; world</b>Market shifts and global events that shaped the times</li></ul></div><p class="rp"><span class="rk">Reports</span>Hover a report for the moment it captured.</p><div class="axis"></div><div class="prog" style="left:${X(1996)}px"></div>`;
  for(let y=1996;y<=2026;y++)h+=`<button class="tk${STRONG.has(y)?' s':''}" style="left:${X(y)-22}px" data-y="${y}" aria-label="Jump to ${y}">${y}</button>`;
  h+=`<button class="tk fz" style="left:${X(FUT.x)-22}px" data-y="2027" aria-label="Jump to 2027 and beyond">2027+</button>`;
- h+=`<div class="fsep" aria-hidden="true"></div><div class="ev fu fa fh" data-x="${X(FUT.x)}" data-y="2027" style="left:${X(FUT.x)}px"><div class="c"><p class="fe">${FUT.t}</p><h3>${FUT.h}</h3></div></div><div class="ev fu fb fdk" data-x="${X(FUT.x)}" data-y="2027" style="left:${X(FUT.x)}px"><div class="c"><p class="fd">${FUT.d}</p></div></div>`+FUT.it.map((it,i)=>`<div class="ev fu fa fi" data-x="${X(FUT.x)}" data-y="2027" style="left:${X(FUT.x)}px;--lane:${[0,.6,1.2,1.8,2.4][i]}"><div class="c"><ul>${liF(it,i)}</ul></div></div>`).join('');
+ h+=`<div class="fsep" aria-hidden="true"></div><div class="ev fu fa fh" data-x="${X(FUT.x)}" data-y="2027" style="left:${X(FUT.x)}px"><div class="c"><p class="fe">${FUT.t}</p><h3>${FUT.h}</h3></div></div><div class="ev fu fb fdk" data-x="${X(FUT.x)}" data-y="2027" style="left:${X(FUT.x)}px"><div class="c"><p class="fd">${FUT.d}</p></div></div>`+FUT.it.map((it,i)=>`<div class="ev fu fa fi" data-x="${X(FUT.x)}" data-y="2027" style="left:${X(FUT.x)}px;--lane:${[.7,1.7,.3,2.5,1][i]}"><div class="c"><ul>${liF(it,i)}</ul></div></div>`).join('');
  h+=EM.map(g=>{const x=X(g.yx||g.y);return `<div class="ev em${g.big?' b'+g.big:''}" data-x="${x}" data-y="${g.y}" style="left:${x}px;--lane:${g.l}"><div class="c"><span class="yr">${g.y}</span><ul>${g.it.map(liE).join('')}</ul>${g.logo?NL:''}</div></div>`}).join('');
  h+=CTX.map(g=>{const x=X(g.y);return `<div class="ev cx ln-${g.it[0][1]}" data-x="${x}" data-y="${g.y}" style="left:${x}px;--lane:${g.l};max-width:${Math.round(S.yw-28)}px"><div class="c"><span class="yr">${g.y}</span><ul>${g.it.map(liC).join('')}</ul></div></div>`}).join('');
  h+=ARCH.map((a,i)=>arB(a,i,X(a.x))).join('');
@@ -486,7 +486,7 @@ function shelf(){const b=track.querySelector('.shelf'),y=track.querySelector('.b
  const b2=track.querySelector('.ev.b2'),fh=track.querySelector('.ev.fh');if(b2&&fh&&b2.offsetWidth){let rt=0;for(const n of b2.querySelectorAll('.yr,li:not([hidden])')){r.selectNodeContents(n);rt=Math.max(rt,r.getBoundingClientRect().right-tl0)}if(hc)rt=Math.max(rt,hc.getBoundingClientRect().right-tl0);
   const fx=Math.round(rt+Math.max(64,S.vw*.05));S.fx=fx;const fd=track.querySelector('.ev.fdk'),fi=[...track.querySelectorAll('.ev.fi')],lf=fi[fi.length-1];
   const put=(el,x)=>{x=Math.round(x);el.style.left=x+'px';el.dataset.x=x;const v=evs.find(o=>o.el===el);if(v)v.x=x};
-  put(fh,fx);put(fd,fx);const hy2=b2.querySelector('.yr');if(hy2){fh.style.paddingBottom='';let t=hy2.offsetTop,n=hy2.offsetParent;while(n&&n!==b2){t+=n.offsetTop;n=n.offsetParent}const want=b2.offsetTop+t,pb=parseFloat(getComputedStyle(fh).paddingBottom)||22;fh.style.paddingBottom=Math.max(22,pb+fh.offsetTop-want)+'px'}const g=Math.max(48,S.vw*.04),x0=fx+Math.max(fh.offsetWidth,fd.offsetWidth)+g,st=fi[0].offsetWidth+g;fi.forEach((el,i)=>put(el,x0+i*st));
+  put(fh,fx);put(fd,fx);const hy2=b2.querySelector('.yr');if(hy2){fh.style.paddingBottom='';let t=hy2.offsetTop,n=hy2.offsetParent;while(n&&n!==b2){t+=n.offsetTop;n=n.offsetParent}const want=b2.offsetTop+t,pb=parseFloat(getComputedStyle(fh).paddingBottom)||22;fh.style.paddingBottom=Math.max(22,pb+fh.offsetTop-want)+Math.max(0,Math.min(50,want-24))+'px'}const g=Math.max(48,S.vw*.04),x0=fx+Math.max(fh.offsetWidth,fd.offsetWidth)+g,g2=Math.max(56,S.vw*.05);let nx=x0;fi.forEach(el=>{put(el,nx);let rx=0;r.selectNodeContents(el);const bl=el.getBoundingClientRect().left,w=document.createTreeWalker(el,4);let n;while(n=w.nextNode()){r.selectNodeContents(n);for(const q of r.getClientRects())rx=Math.max(rx,q.right-bl)}nx+=(rx||el.offsetWidth)+g2});
   const sp=track.querySelector('.fsep');if(sp)sp.style.left=Math.round(rt+(fx-rt)/2)+'px';const tk=track.querySelector('.tk.fz');if(tk)tk.style.left=(fx-22)+'px';
   const tw=Math.round(Math.max(S.pad+30*S.yw+S.vw*.6,+lf.dataset.x+lf.offsetWidth+S.vw*.1));if(tw!==S.tw){S.tw=tw;S.max=tw-S.vw;track.style.width=tw+'px';tl.style.height=(S.max+stage.clientHeight)+'px'}
   const lp=pans[pans.length-1];if(lp){lp.x1=S.tw;lp.el.style.width=(S.tw-lp.x0)+'px'}
