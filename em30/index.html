@@ -304,6 +304,26 @@ h1 i{font-style:italic;letter-spacing:0}
 .va .ar.evp.hq .th{grid-column:1;grid-row:1}
 .va .ar.evp.hq .cp{display:none}
 .va .ar.evp.hq .qt{grid-row:1}
+/* mobile: always light, like the desktop stage; reports sit on a full-width gray band; logos, event photos and context stay on the page */
+.vl{color-scheme:light;--paper:#fff;--ink:#000;--tg:#595959;background:#fff;color:#000}
+.vlist::before{z-index:1}.vr::before{z-index:2}
+.vb{z-index:2;margin:0 calc(-1*max(5vw,16px)) 26px calc(-1*max(5vw,16px) - 28px);height:clamp(170px,42vw,320px)}
+.va.vg{margin:18px calc(-1*max(5vw,16px)) 0 calc(-1*max(5vw,16px) - 28px);padding:18px max(5vw,16px) 18px calc(max(5vw,16px) + 41px);background:#F4F4F4}
+.va.vw{margin-top:16px;padding:0 0 0 13px;background:none;gap:18px}
+.va.vw .ar.lg2,.va.vw .ar.evp.hq{display:grid;grid-template-columns:min(44%,240px) minmax(0,1fr);column-gap:16px;align-items:center;width:100%}
+.va.vw .ar.lg2 .th{width:100%;height:auto;padding:0;background:#fff;box-shadow:none}.va.vw .ar.lg2 .th img{height:auto}
+.va.vw .ar.lg2 .cp{margin:0;font:700 14.5px/1.3 var(--sans);color:var(--ink);overflow:visible}
+.va.vw .ar.lg2 .cp>b{margin-bottom:5px;font:700 11.5px/1.2 var(--sans);letter-spacing:.06em}
+.va .qh{text-wrap:balance}
+.vx{margin-top:24px;padding:0;background:none;border:0}
+.vx .yr,.vx li,.vx li.k-t{color:var(--ink)}.vx .yr.w,.vx li.k-w,.vi .g-world b{color:var(--tg)}
+.vx li.k-t::before{background:var(--ink)}.vx li.k-w::before{box-shadow:inset 0 0 0 1px var(--tg)}.vi .g-world::before{box-shadow:inset 0 0 0 1.5px var(--tg)}
+.xh{position:relative;z-index:2;margin:20px calc(-1*max(5vw,16px)) 0 calc(-1*max(5vw,16px) - 28px);padding:26px max(5vw,16px) 28px calc(max(5vw,16px) + 41px);background:var(--red);color:#fff}
+.xh .xy{margin:0 0 6px;font:700 12px/1.2 var(--sans);letter-spacing:.14em}
+.xh h3{margin:0 0 18px;font:900 clamp(23px,6.4vw,32px)/1.15 var(--sans);text-wrap:balance}
+.xh .ar.xr{position:relative;top:auto;display:grid;grid-template-columns:min(50%,260px) minmax(0,1fr);column-gap:16px;align-items:center;width:100%;margin:0;opacity:1;transform:none;color:#fff;cursor:pointer}
+.xh .ar.xr .th,.xh .ar.xr:hover .th{height:auto;aspect-ratio:10/13;transform:none;box-shadow:0 4px 16px rgba(0,0,0,.3)}
+.xm{font:400 14.5px/1.5 var(--sans);max-width:34ch}
 </style>
 <section class="vl" aria-label="Timeline, 1996 to 2026">
   <div class="vi"><p class="ib">Scroll to see how reports &amp; events marked the time.</p><p class="is">Thirty years, top to bottom. <b style="white-space:nowrap">Tap a report or photo to see it larger.</b></p><ul class="gd"><li class="g-em"><b>EMARKETER</b>Our milestones, in red</li><li class="g-tech"><b>Technology</b>Breakthroughs that changed how people connect, search, and shop</li><li class="g-world"><b>Economy &amp; world</b>Market shifts and global events that shaped the times</li></ul></div>
@@ -506,11 +526,13 @@ const arB=(a,i,x)=>`<button class="ar${!a.lg&&!a.ev?' rep':''}${a.lg?' lg2':''}$
 /* hero era strip */
 $('.h-strip').innerHTML=ERA.map((e,i)=>`<button class="sl" data-j="${e.j}" style="--d:${(1.7+i*.07).toFixed(2)}s;--bg:${e.bg}" aria-label="Jump to ${e.l}">${e.s?`<img src="img/${e.s}.jpg" alt="" style="object-position:${e.pos||'50% 50%'}">`:MARK}<span>${e.l}</span></button>`).join('');
 
-/* narrow-screen list */
+/* narrow-screen list: vw = logos and photos on the page, vg = reports on gray, xhB = the highlighted product launch */
+const grp=(l,c)=>l.length?`<div class="va ${c}">${l.map(([v,i])=>arB(v,i)).join('')}</div>`:'';
+const xhB=(a,i)=>`<div class="xh"><p class="xy">${YR(a)}</p><h3>${a.t}</h3><button class="ar xr" data-a="${i}" aria-label="${YR(a)}: ${a.t}. ${a.m} Open larger"><span class="th cz" data-ms="${PACE(a)}">${a.fr.map((f,j)=>`<img src="img/${f[0]}t.jpg" alt="" loading="lazy"${j?'':' class="on"'}>`).join('')}</span><span class="xm">${a.m}</span></button></div>`;
 {const ys=[...new Set([...EM,...CTX,...ARCH].map(g=>g.y))].sort((a,b)=>a-b);let ei=0,h='';
  for(const y of ys){while(ei<ERA.length&&y>=ERA[ei].j){const e=ERA[ei];h+=`<figure class="vb" data-j="${e.j}">${e.s?`<img src="img/${e.s}.jpg" alt="" loading="lazy" style="object-position:${e.pos||'50% 50%'}">`:MARK}</figure>`;ei++}
   const e=EM.filter(g=>g.y===y).flatMap(g=>g.it),c=CTX.filter(g=>g.y===y).flatMap(g=>g.it),a=ARCH.map((v,i)=>[v,i]).filter(([v])=>v.y===y).sort(([p],[q])=>(p.lg||p.ev?1:0)-(q.lg||q.ev?1:0));
-  h+=`<article class="vr${e.length?' has-em':''}">${e.length?`<div class="ve${y===1996||y===2026?' big':''}"><span class="yr">${y}</span><ul>${e.map(liE).join('')}</ul>${EM.some(g=>g.y===y&&g.logo)?NL:''}</div>`:''}${a.length?`<div class="va">${a.map(([v,i])=>arB(v,i)).join('')}</div>`:''}${c.length?`<div class="vx"><span class="yr${c.every(([,k])=>k==='w')?' w':''}">${y}</span><ul>${c.map(liC).join('')}</ul></div>`:''}</article>`}
+  h+=`<article class="vr${e.length?' has-em':''}">${e.length?`<div class="ve${y===1996||y===2026?' big':''}"><span class="yr">${y}</span><ul>${e.map(liE).join('')}</ul>${EM.some(g=>g.y===y&&g.logo)?NL:''}</div>`:''}${a.filter(([v])=>v.fr&&!v.ev).map(([v,i])=>xhB(v,i)).join('')}${grp(a.filter(([v])=>v.lg||v.ev),'vw')}${grp(a.filter(([v])=>!v.lg&&!v.ev&&!v.fr),'vg')}${c.length?`<div class="vx"><span class="yr${c.every(([,k])=>k==='w')?' w':''}">${y}</span><ul>${c.map(liC).join('')}</ul></div>`:''}</article>`}
  h+=`<article class="vr vfut"><div class="ve"><div class="fl"><p class="fe">${FUT.t}</p><h3>${FUT.h}</h3><p class="fd">${FUT.d}</p></div><ul>${FUT.it.map(liF).join('')}</ul></div></article>`;
  $('.vlist').innerHTML=h}
 const vObs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');vObs.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
