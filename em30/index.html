@@ -285,7 +285,7 @@ h1 i{font-style:italic;letter-spacing:0}
 .vi{margin:0 0 32px;max-width:46ch}
 .vi .ib{margin:0 0 10px;font:900 clamp(20px,5.2vw,26px)/1.3 var(--sans);color:var(--tg);text-wrap:balance}
 .vi .is{margin:0;font:400 15px/1.55 var(--sans);color:var(--tg)}.vi .gd{margin:22px 0 0}.vi .gd li{padding-left:18px}.vi .gd li::before{top:6px;width:8px;height:8px}
-.vb{scroll-margin-top:16px}
+.vb,.vr{scroll-margin-top:16px}
 .va .ar.rep{display:grid;grid-template-columns:calc(var(--ch) * .77) minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr);column-gap:16px;width:100%;--ch:110.9px}
 .va .ar.rep .kk{grid-column:1/-1}
 .va .ar.rep .th{grid-column:1;grid-row:2/span 2}
@@ -476,11 +476,12 @@ const ARCH=[
  {o:0.47,y:2023,ev:"e2023",d:"2023",t:"Back together",m:"After the pandemic moved our events online, we brought people back into the room, deepening community and trust.",r:0},
  {o:0,hero:1,y:2026,ev:"e2026",fr:[["e2026"],["e2026d"],["e2026b"],["e2026e"],["e2026f"]],d:"2026",t:"EM Summit",m:"EMARKETER Summit expanded from a single event into a growing franchise.",r:0}
 ];
+/* m: on mobile the photo sits above this year instead of the era's first (j); mp: its mobile crop */
 const ERA=[
  {a:[1996,-125],b:[1999,-14],s:"s1",bg:"#231F20",pos:"50% 30%",dim:.85,l:"1996–1998",j:1996},
- {a:[1999,-14],b:[2004,-62],s:"s2",bg:"#000",ct:1,cl:"62%",dim:1.1,l:"1999–2002",j:1999},
- {a:[2004,-62],b:[2007,-10],s:"s3",fw:1,bg:"#000",pos:"50% 0%",dim:1.05,sh:1,l:"2003–2006",j:2003},
- {a:[2007,-10],b:[2011,0],s:"s4",bg:"#000",ct:1,cl:"79%",dim:.62,l:"2007–2010",j:2007},
+ {a:[1999,-14],b:[2004,-62],s:"s2",bg:"#000",ct:1,cl:"62%",dim:1.1,l:"1999–2002",j:1999,m:2001,mp:"50% 54%"},
+ {a:[2004,-62],b:[2007,-10],s:"s3",fw:1,bg:"#000",pos:"50% 0%",dim:1.05,sh:1,l:"2003–2006",j:2003,m:2004},
+ {a:[2007,-10],b:[2011,0],s:"s4",bg:"#000",ct:1,cl:"79%",dim:.62,l:"2007–2010",j:2007,mp:"50% 20%"},
  {a:[2011,0],b:[2015,14],s:"s5",bg:"#000",pos:"50% 62%",dim:1.25,l:"2011–2014",j:2011},
  {a:[2015,14],b:[2020,-12],s:"s6",bg:"#231F20",pos:"50% 42%",dim:.72,l:"2015–2018",j:2015},
  {a:[2020,-12],b:[2022,262],s:"s7",bg:"#231F20",pos:"50% 50%",dim:1,l:"2019–2022",j:2019},
@@ -530,9 +531,9 @@ $('.h-strip').innerHTML=ERA.map((e,i)=>`<button class="sl" data-j="${e.j}" style
 const grp=(l,c)=>l.length?`<div class="va ${c}">${l.map(([v,i])=>arB(v,i)).join('')}</div>`:'';
 const xhB=(a,i)=>`<div class="xh"><p class="xy">${YR(a)}</p><h3>${a.t}</h3><button class="ar xr" data-a="${i}" aria-label="${YR(a)}: ${a.t}. ${a.m} Open larger"><span class="th cz" data-ms="${PACE(a)}">${a.fr.map((f,j)=>`<img src="img/${f[0]}t.jpg" alt="" loading="lazy"${j?'':' class="on"'}>`).join('')}</span><span class="xm">${a.m}</span></button></div>`;
 {const ys=[...new Set([...EM,...CTX,...ARCH].map(g=>g.y))].sort((a,b)=>a-b);let ei=0,h='';
- for(const y of ys){while(ei<ERA.length&&y>=ERA[ei].j){const e=ERA[ei];h+=`<figure class="vb" data-j="${e.j}">${e.s?`<img src="img/${e.s}.jpg" alt="" loading="lazy" style="object-position:${e.pos||'50% 50%'}">`:MARK}</figure>`;ei++}
+ for(const y of ys){while(ei<ERA.length&&y>=(ERA[ei].m||ERA[ei].j)){const e=ERA[ei];h+=`<figure class="vb"${e.m?'':` data-j="${e.j}"`}>${e.s?`<img src="img/${e.s}.jpg" alt="" loading="lazy" style="object-position:${e.mp||e.pos||'50% 50%'}">`:MARK}</figure>`;ei++}
   const e=EM.filter(g=>g.y===y).flatMap(g=>g.it),c=CTX.filter(g=>g.y===y).flatMap(g=>g.it),a=ARCH.map((v,i)=>[v,i]).filter(([v])=>v.y===y).sort(([p],[q])=>(p.lg||p.ev?1:0)-(q.lg||q.ev?1:0));
-  h+=`<article class="vr${e.length?' has-em':''}">${e.length?`<div class="ve${y===1996||y===2026?' big':''}"><span class="yr">${y}</span><ul>${e.map(liE).join('')}</ul>${EM.some(g=>g.y===y&&g.logo)?NL:''}</div>`:''}${a.filter(([v])=>v.fr&&!v.ev).map(([v,i])=>xhB(v,i)).join('')}${grp(a.filter(([v])=>v.lg||v.ev),'vw')}${grp(a.filter(([v])=>!v.lg&&!v.ev&&!v.fr),'vg')}${c.length?`<div class="vx"><span class="yr${c.every(([,k])=>k==='w')?' w':''}">${y}</span><ul>${c.map(liC).join('')}</ul></div>`:''}</article>`}
+  h+=`<article class="vr${e.length?' has-em':''}"${ERA.some(v=>v.m&&v.j===y)?` data-j="${y}"`:''}>${e.length?`<div class="ve${y===1996||y===2026?' big':''}"><span class="yr">${y}</span><ul>${e.map(liE).join('')}</ul>${EM.some(g=>g.y===y&&g.logo)?NL:''}</div>`:''}${a.filter(([v])=>v.fr&&!v.ev).map(([v,i])=>xhB(v,i)).join('')}${grp(a.filter(([v])=>v.lg||v.ev),'vw')}${grp(a.filter(([v])=>!v.lg&&!v.ev&&!v.fr),'vg')}${c.length?`<div class="vx"><span class="yr${c.every(([,k])=>k==='w')?' w':''}">${y}</span><ul>${c.map(liC).join('')}</ul></div>`:''}</article>`}
  h+=`<article class="vr vfut"><div class="ve"><div class="fl"><p class="fe">${FUT.t}</p><h3>${FUT.h}</h3><p class="fd">${FUT.d}</p></div><ul>${FUT.it.map(liF).join('')}</ul></div></article>`;
  $('.vlist').innerHTML=h}
 const vObs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');vObs.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
@@ -630,7 +631,7 @@ function layout(){
  S.tw=Math.round(Math.max(X(2026)+vw*.6,X(FUT.x)+vw*1.1+vw*.08));S.max=S.tw-vw;tl.style.height=(S.max+vh)+'px';
  renderTrack();applyFilters();cur=0;update();
 }
-function jump(y){if(!desk){($$('.vb').find(b=>+b.dataset.j===y)||$('#timeline')).scrollIntoView({behavior:RM?'auto':'smooth',block:'start'});return}
+function jump(y){if(!desk){($$('.vlist [data-j]').find(b=>+b.dataset.j===y)||$('#timeline')).scrollIntoView({behavior:RM?'auto':'smooth',block:'start'});return}
  const top=scrollY+tl.getBoundingClientRect().top;scrollTo({top:top+Math.max(0,Math.min(S.max,(y>2026?(S.fx||X(FUT.x)):X(y))-S.nd)),behavior:RM?'auto':'smooth'})}
 function step(d){
  const ys=[...new Set(evs.filter(e=>e.el.classList.contains('ev')&&!e.el.classList.contains('off')&&!(e.el.classList.contains('em')&&!F.em)).map(e=>+e.el.dataset.y))].sort((a,b)=>a-b);
