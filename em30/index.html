@@ -37,7 +37,7 @@ button{font:inherit;color:inherit;cursor:pointer}a{color:inherit}img{display:blo
 .top nav a:hover{color:var(--red)}
 @media(max-width:480px){.logo svg{height:24px}.top nav a{padding:14px 8px;font-size:14px}}
 </style>
-<header class="top">
+<header class="top" id="top">
   <a class="logo" href="https://www.emarketer.com/" target="_blank" rel="noopener" aria-label="EMARKETER website (opens in a new tab)"><svg viewBox="50 45 770 160" aria-hidden="true"><use href="#emk" style="fill:var(--red)"/><use href="#emw" style="fill:currentColor"/></svg></a>
 </header>
 
@@ -343,6 +343,9 @@ h1 i{font-style:italic;letter-spacing:0}
 .fin:not(.in) .mark *{animation-play-state:paused}
 .btn{text-decoration:none;display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border:1px solid var(--red);background:var(--red);color:#fff;font:700 15px/1 var(--sans);transition:background .2s}
 .btn:hover{background:transparent}
+.up{position:relative;display:flex;align-items:center;gap:14px;width:max-content;margin:clamp(56px,7vw,100px) 0 calc(-1*clamp(20px,5vw,76px)) auto;font:700 16px/1 var(--sans);color:#fff;text-decoration:none}
+.up i{display:flex;align-items:center;justify-content:center;width:44px;height:44px;border:1px solid rgba(255,255,255,.55);border-radius:50%;transition:background .2s,border-color .2s}.up svg{width:24px;height:24px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.up:hover i{background:var(--red);border-color:var(--red)}
 @media(max-width:899px){.fin-in{grid-template-columns:minmax(0,1fr)}.fin .mark{max-width:340px}}
 </style>
 <section class="fin" id="thirty">
@@ -359,6 +362,7 @@ h1 i{font-style:italic;letter-spacing:0}
       <a class="btn" href="https://www.emarketer.com/talk-to-an-expert/" target="_blank" rel="noopener">Discover What’s Next</a>
     </div>
   </div>
+  <a class="up" href="#top"><span>Back to top</span><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6.5 14.5L12 9l5.5 5.5"/></svg></i></a>
 </section>
 
 <style>
@@ -398,7 +402,7 @@ h1 i{font-style:italic;letter-spacing:0}
 </style>
 <footer class="foot">
   <a class="logo" href="https://www.emarketer.com/" target="_blank" rel="noopener" aria-label="EMARKETER website (opens in a new tab)"><svg viewBox="50 45 770 160" aria-hidden="true"><use href="#emk" style="fill:var(--red)"/><use href="#emw" style="fill:currentColor"/></svg></a>
-  <span>Copyright © 2026 EMARKETER Inc. All Rights Reserved. · <a href="#hero">Back to top</a></span>
+  <span>Copyright © 2026 EMARKETER Inc. All Rights Reserved.</span>
 </footer>
 <dialog class="lb" aria-label="Archive item"><button class="lb-x" aria-label="Close">×</button><div class="tcard lbt" hidden></div><img alt=""><div class="lbz" hidden></div><p><b></b><span></span></p><p class="mo"></p></dialog>
 
@@ -466,8 +470,8 @@ const ARCH=[
  {o:1.06,y:2022,k:"a2022d",d:"Sep 2022",t:"The Digital Shelf for CPG Brands 2022",s:"The Digital Shelf for CPG Brands",r:-1.1,m:"Shoppers browsed online before buying in the aisle. A product’s place on a retailer’s website could decide its sales in the store."},
  {o:2.75,y:2023,k:"xlookbook",d:"2023",t:"Launch of Expanded Products",r:0,m:"2023 marked the beginning of expanded products: Lookbook, Top Charts, Field Guide, Snapshot, Immersive Experience, and Readout.",
   fr:[["xlookbook","Lookbook"],["xtopcharts","Top Charts"],["xfieldguide","Field Guide"],["xsnapshot","Snapshot"],["ximmersive","Immersive Experience"],["xreadout","Readout"]]},
- {o:5,y:2023,k:"clinkedin",d:"2023",t:"Launch of Custom Content",r:0,m:"Exclusive research, original analysis, created with our partners and built on a range of data.",
-  fr:[["clinkedin","LinkedIn"],["cdicks","DICK’S Media"],["cyoutube","YouTube"],["creddit","Reddit"],["csnap","Snapchat"],["cchase","Chase Media Solutions"],["cdiscord","Discord"],["cbloomreach","Bloomreach"],["cltimindtree","LTIMindtree"],["cperion","Perion"],["cplacer","Placer.ai"]]},
+ {o:5,y:2023,k:"clinkedin",d:"2023",t:"Launch of Custom Content",r:0,m:"Exclusive research, original analysis, created with our partners and built on a range of data. Shown: selected projects since 2023.",
+  fr:[["clinkedin","LinkedIn – 2026"],["cdicks","DICK’S Media – 2026"],["cyoutube","YouTube – 2025"],["creddit","Reddit – 2026"],["csnap","Snapchat – 2024"],["cchase","Chase Media Solutions – 2025"],["cdiscord","Discord – 2025"],["cbloomreach","Bloomreach – 2025"],["cltimindtree","LTIMindtree – 2024"],["cperion","Perion – 2026"],["cplacer","Placer.ai – 2024"]]},
  {o:0.45,y:2023,k:"a2023",d:"Nov 2023",t:"Advertising Trends to Watch in 2024: Ad Spending Growth Levels Off, but ID Deprecation, AI, and Measurement Heat Up",s:"Advertising Trends to Watch in 2024",r:1,m:"ChatGPT had arrived, cookies were on their way out, and Netflix was selling ads. Advertising’s rules were being rewritten."},
  {o:1.0,y:2024,lg:"l2024",lx:1.22,d:"2024",t:"The company rebrands as EMARKETER and introduces the EM mark",r:0},
  {o:0.7,y:2025,k:"a2025",d:"Nov 2025",t:"Retail Trends to Watch in 2026: AI’s Impact Is Top of Mind Across the Path to Purchase",s:"Retail Trends to Watch in 2026",r:-1,m:"AI was moving out of the back office and into how people shopped. Retailers faced its impact at every step of the path to purchase."},
