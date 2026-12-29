@@ -106,7 +106,7 @@ h1 i{font-style:italic;letter-spacing:0}
 .intro{position:absolute;top:40px;margin:0}
 .intro .ib{margin:0 0 14px;font:900 clamp(20px,1.8vw,28px)/1.3 var(--sans);color:var(--tg);text-wrap:balance}
 .rp .rk{display:block;margin:0 0 10px;font:700 12px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--red)}
-.rp{text-wrap:balance;position:absolute;top:44px;margin:0;width:112px;font:400 15px/1.55 var(--sans);color:var(--tg);z-index:1}
+.rp{text-wrap:balance;position:absolute;top:44px;margin:0;width:140px;font:400 15px/1.55 var(--sans);color:var(--tg);z-index:1}
 .intro .is{margin:0;max-width:400px;text-wrap:balance;font:400 15px/1.55 var(--sans);color:var(--tg)}
 .gd{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:20px;max-width:44ch;font:400 15px/1.45 var(--sans);color:var(--tg)}
 .gd li{position:relative;padding-left:18px;text-wrap:balance}.gd li::before{content:'';position:absolute;left:0;top:4px;width:8px;height:8px;border-radius:50%;background:var(--red)}
@@ -219,6 +219,8 @@ h1 i{font-style:italic;letter-spacing:0}
 .ar.evp[data-hero]{--dr:0px}.ar.evp{top:calc(var(--ch)*1.2 + 100px + var(--dr));width:calc(var(--ch) * .9);margin-left:calc(var(--ch) * -.45)}.ar.evp .th{height:calc(var(--ch) * .6)}
 .cz{position:relative;overflow:hidden;isolation:isolate}.cz img{position:absolute;inset:0;opacity:0;transition:opacity .3s .5s}.cz img.on{opacity:1;z-index:1;transition:opacity .6s}
 .track .ar.xp .th,.track .ar.xp.hq:hover .th,.track .ar.xp.hq:focus-visible .th{transform:scale(var(--g,1));transform-origin:50% 0;transition:transform .12s linear,box-shadow .35s}
+/* red pointer over the 2023 product launch, a twin of the marker on the axis */
+.track .ar.xp::before{content:'';position:absolute;left:50%;top:-20px;margin-left:-8px;border:8px solid transparent;border-top:12px solid var(--red);border-bottom:0;pointer-events:none}
 .track .ar.xp.hv .th{transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s}
 .track .ar.xp .qt{left:calc(100% + 18px + (var(--g,1) - 1) * 50%)}.track .flip.ar.xp .qt{left:auto;right:calc(100% + 18px + (var(--g,1) - 1) * 50%)}
 .track .ar.lg2 .cp{width:max(100%,158px);-webkit-line-clamp:5}@media(max-height:680px){.track .ar.lg2 .cp{display:none}.track .ar.lg2[style*="--lx"]{margin-left:calc(var(--ch) * -1.6 * var(--lx) - 10px)}}
@@ -543,7 +545,7 @@ function renderTrack(){
  track.style.width=S.tw+'px';
  const l=Math.round(S.vw*.05);
  let h=ERA.map((e,i)=>{const x0=XE(e.a),x1=Math.min(XE(e.b),S.tw);return `<div class="pn${e.ct?' ct':''}${e.sh?' sh':''}${e.fw?' fw':''}" data-i="${i}" style="left:${x0}px;width:${x1-x0}px;background:${e.bg};--dim:${e.dim||1};--cl:min(${e.cl||'50%'},calc(100% - ${Math.round(S.bh*.44+24)}px))">${e.s?`<img src="img/${e.s}.jpg" alt="" decoding="async" style="object-position:${e.pos||'50% 50%'}">`:''}</div>`}).join('');
- h+=`<div class="shelf" aria-hidden="true" style="right:${Math.round(S.tw-X(FUT.x)+70)}px"></div><div class="intro" style="left:${l}px;width:${S.pad-l-90}px"><p class="ib">Scroll to see how reports &amp; events marked the time.</p><p class="is">Thirty years, left to right. Hover an image to learn more or click to open it.</p><ul class="gd"><li class="g-em"><b>EMARKETER</b>Our milestones, above the axis</li><li class="g-tech"><b>Technology</b>Breakthroughs that changed how people connect, search, and shop</li><li class="g-world"><b>Economy &amp; world</b>Market shifts and global events that shaped the times</li></ul></div><p class="rp"><span class="rk">Reports</span>Hover a report for the moment it captured.</p><div class="axis"></div><div class="prog" style="left:${X(1996)}px"></div>`;
+ h+=`<div class="shelf" aria-hidden="true" style="right:${Math.round(S.tw-X(FUT.x)+70)}px"></div><div class="intro" style="left:${l}px;width:${S.pad-l-90}px"><p class="ib">Scroll to see how reports &amp; events marked the time.</p><p class="is">Thirty years, left to right. Hover over an image to learn more or click to open it.</p><ul class="gd"><li class="g-em"><b>EMARKETER</b>Our milestones, above the axis</li><li class="g-tech"><b>Technology</b>Breakthroughs that changed how people connect, search, and shop</li><li class="g-world"><b>Economy &amp; world</b>Market shifts and global events that shaped the times</li></ul></div><p class="rp"><span class="rk">Reports</span>Hover over a report for the moment it captured.</p><div class="axis"></div><div class="prog" style="left:${X(1996)}px"></div>`;
  for(let y=1996;y<=2026;y++)h+=`<button class="tk${STRONG.has(y)?' s':''}" style="left:${X(y)-22}px" data-y="${y}" aria-label="Jump to ${y}">${y}</button>`;
  h+=`<button class="tk fz" style="left:${X(FUT.x)-22}px" data-y="2027" aria-label="Jump to 2027 and beyond">2027+</button>`;
  h+=`<div class="fsep" aria-hidden="true"></div><div class="ev fu fa fh" data-x="${X(FUT.x)}" data-y="2027" style="left:${X(FUT.x)}px"><div class="c"><p class="fe">${FUT.t}</p><h3>${FUT.h}</h3></div></div><div class="ev fu fb fdk" data-x="${X(FUT.x)}" data-y="2027" style="left:${X(FUT.x)}px"><div class="c"><p class="fd">${FUT.d}</p></div></div>`+FUT.it.map((it,i)=>`<div class="ev fu fa fi" data-x="${X(FUT.x)}" data-y="2027" style="left:${X(FUT.x)}px;--lane:${[.7,1.7,.3,2.5,1][i]}"><div class="c"><ul>${liF(it,i)}</ul></div></div>`).join('');
