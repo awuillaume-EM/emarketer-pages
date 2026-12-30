@@ -469,11 +469,11 @@ const ARCH=[
  {o:-0.2,y:2022,lg:"l2022",d:"2022",t:"Insider Intelligence and eMarketer unite under a shared brand identity",r:0},
  {o:-0.15,y:2022,k:"a2022",d:"Jul 2022",t:"Publisher Ad Monetization",r:1.2,m:"Third-party cookies were on their way out. After two years of tests, most publishers said they were ready for what came next."},
  {o:1.06,y:2022,k:"a2022d",d:"Sep 2022",t:"The Digital Shelf for CPG Brands 2022",s:"The Digital Shelf for CPG Brands",r:-1.1,m:"Shoppers browsed online before buying in the aisle. A product’s place on a retailer’s website could decide its sales in the store."},
- {o:2.75,y:2023,k:"xlookbook",d:"2023",t:"Launch of Expanded Products",r:0,m:"2023 marked the beginning of expanded products: Lookbook, Top Charts, Field Guide, Snapshot, Immersive Experience, and Readout.",
+ {o:1.7,y:2023,k:"xlookbook",d:"2023",t:"Launch of Expanded Products",r:0,m:"2023 marked the beginning of expanded products: Lookbook, Top Charts, Field Guide, Snapshot, Immersive Experience, and Readout.",
   fr:[["xlookbook","Lookbook"],["xtopcharts","Top Charts"],["xfieldguide","Field Guide"],["xsnapshot","Snapshot"],["ximmersive","Immersive Experience"],["xreadout","Readout"]]},
- {o:5,y:2023,k:"clinkedin",d:"2023",t:"Launch of Custom Content",r:0,m:"Exclusive research, original analysis, created with our partners and built on a range of data. Shown: selected projects since 2023.",
+ {o:3.35,y:2023,k:"clinkedin",d:"2023",t:"Launch of Custom Content",r:0,m:"Exclusive research, original analysis, created with our partners and built on a range of data. Shown: selected projects since 2023.",
   fr:[["clinkedin","LinkedIn – 2026"],["cdicks","DICK’S Media – 2026"],["cyoutube","YouTube – 2025"],["creddit","Reddit – 2026"],["csnap","Snapchat – 2024"],["cchase","Chase Media Solutions – 2025"],["cdiscord","Discord – 2025"],["cbloomreach","Bloomreach – 2025"],["cltimindtree","LTIMindtree – 2024"],["cperion","Perion – 2026"],["cplacer","Placer.ai – 2024"]]},
- {o:0.45,y:2023,k:"a2023",d:"Nov 2023",t:"Advertising Trends to Watch in 2024: Ad Spending Growth Levels Off, but ID Deprecation, AI, and Measurement Heat Up",s:"Advertising Trends to Watch in 2024",r:1,m:"ChatGPT had arrived, cookies were on their way out, and Netflix was selling ads. Advertising’s rules were being rewritten."},
+ {o:-0.6,y:2023,k:"a2023",d:"Nov 2023",t:"Advertising Trends to Watch in 2024: Ad Spending Growth Levels Off, but ID Deprecation, AI, and Measurement Heat Up",s:"Advertising Trends to Watch in 2024",r:1,m:"ChatGPT had arrived, cookies were on their way out, and Netflix was selling ads. Advertising’s rules were being rewritten."},
  {o:1.0,y:2024,lg:"l2024",lx:1.22,d:"2024",t:"The company rebrands as EMARKETER and introduces the EM mark",r:0},
  {o:0.7,y:2025,k:"a2025",d:"Nov 2025",t:"Retail Trends to Watch in 2026: AI’s Impact Is Top of Mind Across the Path to Purchase",s:"Retail Trends to Watch in 2026",r:-1,m:"AI was moving out of the back office and into how people shopped. Retailers faced its impact at every step of the path to purchase."},
  {o:0.1,y:2026,k:"a2026",land:1,d:"Jan 2026",t:"Behaviors, benefits, and technology shaping 2026 retail marketing",s:"Shaping 2026 retail marketing",r:1.1,m:"Shoppers asked AI what to buy, trusted creators over ads, and still went to stores to see and touch. Retailers had to connect all three."},
@@ -481,7 +481,7 @@ const ARCH=[
  {o:0.47,y:2008,ev:"e2008",d:"2008",t:"On screen",m:"Webinars and online events opened our doors to a global audience.",r:0},
  {o:0.47,y:2015,ev:"e2015",d:"2015",t:"Attention! Summit",m:"Our first ticketed, sponsored conference turned a growing audience into an industry event.",r:0},
  {o:0.47,y:2016,ev:"e2016",d:"2016",t:"On the mic",m:"Our podcasts carry analyst conversations to listeners wherever they are.",r:0},
- {o:0.47,y:2023,ev:"e2023",d:"2023",t:"Back together",m:"After the pandemic moved our events online, we brought people back into the room, deepening community and trust.",r:0},
+ {o:-0.6,y:2023,ev:"e2023",d:"2023",t:"Back together",m:"After the pandemic moved our events online, we brought people back into the room, deepening community and trust.",r:0},
  {o:0,hero:1,y:2026,ev:"e2026",fr:[["e2026"],["e2026d"],["e2026b"],["e2026e"],["e2026f"]],d:"2026",t:"EM Summit",m:"EMARKETER Summit expanded from a single event into a growing franchise.",r:0}
 ];
 /* m: on mobile the photo sits above this year instead of the era's first (j); mp: its mobile crop */
@@ -591,6 +591,8 @@ function fit(){
  for(let n=0;n<120;n++)for(let y=1;y<30;y++){let hi=1e9;for(let j=y+1;j<=30;j++)hi=Math.min(hi,P[j]-D[y][j]);P[y]=Math.min(hi,Math.max(lo(y),(P[y-1]+P[y+1])/2))}
  /* AIR: breathing room added after every year once they are packed; raise it to loosen the timeline, lower it to tighten */
  const AIR=10+Math.min(26,Math.round(S.vw*.016));for(let y=1;y<=30;y++)P[y]+=AIR*y;
+ /* 2023 sits midway between 2022 and 2024 */
+ {const a=P[27]-P[26],b=P[28]-P[27],g=Math.max(a,b);for(let y=27;y<=30;y++)P[y]+=y===27?g-a:2*g-a-b}
  P.push(P[30]+230);POS=P.map(Math.round);
 }
 function shelf(){const b=track.querySelector('.shelf'),y=track.querySelector('.b1 .yr'),tl0=track.getBoundingClientRect().left;if(!b||!y)return;const r=document.createRange();r.selectNodeContents(y);b.style.left=Math.round(r.getBoundingClientRect().right-tl0+8)+'px';note();
