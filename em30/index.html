@@ -343,7 +343,10 @@ h1 i{font-style:italic;letter-spacing:0}
 .fin:not(.in) .mark *{animation-play-state:paused}
 .btn{text-decoration:none;display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border:1px solid var(--red);background:var(--red);color:#fff;font:700 15px/1 var(--sans);transition:background .2s}
 .btn:hover{background:transparent}
-.up{position:relative;display:flex;align-items:center;gap:14px;width:max-content;margin:clamp(56px,7vw,100px) 0 calc(-1*clamp(20px,5vw,76px)) auto;font:700 16px/1 var(--sans);color:#fff;text-decoration:none}
+.end{position:relative;display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin:clamp(56px,7vw,100px) 0 calc(-1*clamp(20px,5vw,76px))}
+.cred{margin:0;font:400 10px/1.6 var(--sans);letter-spacing:.02em;color:#8c8c8c}.cred span{display:block}
+@media(max-width:480px){.end{flex-direction:column-reverse;align-items:stretch;gap:24px}.end .up{align-self:flex-end}}
+.up{display:flex;flex:none;align-items:center;gap:14px;font:700 16px/1 var(--sans);color:#fff;text-decoration:none}
 .up i{display:flex;align-items:center;justify-content:center;width:44px;height:44px;border:1px solid rgba(255,255,255,.55);border-radius:50%;transition:background .2s,border-color .2s}.up svg{width:24px;height:24px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .up:hover i{background:var(--red);border-color:var(--red)}
 @media(max-width:899px){.fin-in{grid-template-columns:minmax(0,1fr)}.fin .mark{max-width:340px}}
@@ -362,7 +365,10 @@ h1 i{font-style:italic;letter-spacing:0}
       <a class="btn" href="https://www.emarketer.com/talk-to-an-expert/" target="_blank" rel="noopener">Discover What’s Next</a>
     </div>
   </div>
+  <div class="end">
+  <p class="cred"><span>Miri Kramer – Creative Director</span><span>Anthony Wuillaume – Art Director</span></p>
   <a class="up" href="#top"><span>Back to top</span><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6.5 14.5L12 9l5.5 5.5"/></svg></i></a>
+  </div>
 </section>
 
 <style>
